@@ -10,28 +10,28 @@
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item d-flex flex-column align-items-center">
             <i class="fa-solid fa-print fa-2x" style="color: #63bde3;"></i>
-            <router-link to="/printer" class="nav-link" aria-disabled="false" href="#">
+            <router-link to="/printers" class="nav-link" aria-disabled="false" href="#">
               <button type="button" class="btn btn-outline-info"><b>Принтеры</b></button>
             </router-link>
           </li>
           <li class="nav-item d-flex flex-column align-items-center">
             <i class="fa-solid fa-computer fa-2x" style="color: #96df77;"></i>
-            <router-link to="/computer" class="nav-link" aria-disabled="false" href="#">
+            <router-link to="/computers" class="nav-link" aria-disabled="false" href="#">
               <button type="button" class="btn btn-outline-success"><b>Компьютеры</b></button></router-link>
           </li>
           <li class="nav-item d-flex flex-column align-items-center">
             <i class="fa-solid fa-mobile-screen-button fa-2x" style="color: #FFD43B;"></i>
-            <router-link to="/phone" class="nav-link" aria-disabled="false" href="#">
+            <router-link to="/phones" class="nav-link" aria-disabled="false" href="#">
               <button type="button" class="btn btn-outline-warning"><b>Телефоны</b></button></router-link>
           </li>
           <li class="nav-item d-flex flex-column align-items-center">
             <i class="fa-solid fa-fan fa-2x" style="color: #d53939;"></i>
-            <router-link to="/conditioner" class="nav-link" aria-disabled="false" href="#">
+            <router-link to="/conditioners" class="nav-link" aria-disabled="false" href="#">
               <button type="button" class="btn btn-outline-danger"><b>Кондиционеры</b></button></router-link>
           </li>
           <li class="nav-item d-flex flex-column align-items-center">
             <i class="fa-solid fa-tablet-button fa-2x" style="color: #7f296f;"></i>
-            <router-link to="/tablet" class="nav-link" aria-disabled="false" href="#">
+            <router-link to="/tablets" class="nav-link" aria-disabled="false" href="#">
               <button type="button" class="btn btn-outline-dark"><b>Планшеты</b></button></router-link>
           </li>
         </ul>

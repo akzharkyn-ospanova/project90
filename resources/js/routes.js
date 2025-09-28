@@ -6,23 +6,23 @@ import TabletComponent from "./components/TabletComponent.vue";
 
 export const routes = [
     {
-        path: '/printer',
+        path: '/printers',
         component: PrinterComponent
     },
     {
-        path: '/computer',
+        path: '/computers',
         component: ComputerComponent
     },
     {
-        path: '/phone',
+        path: '/phones',
         component: PhoneComponent
     },
     {
-        path: '/conditioner',
+        path: '/conditioners',
         component: ConditionerComponent
     },
     {
-        path: '/tablet',
+        path: '/tablets',
         component: TabletComponent
     }
 ]
