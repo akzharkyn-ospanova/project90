@@ -46,7 +46,8 @@
 <script>
 export default {
   mounted() {
-    console.log('Component mounted.')
+    console.log('Component was mounted successfully');
+    console.log("test");
   }
 }
 </script>
