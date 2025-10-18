@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PrinterController;
 use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\PhoneController;
+use App\Http\Controllers\PhoneProblemController;
+use App\Http\Controllers\PhoneSolutionController;
 
 // === Наш контроллер ===
 use App\Http\Controllers\ComputerController;
@@ -25,7 +27,9 @@ Route::patch('/edit', [PrinterController::class, 'edit']);
 
 // --- CONDITIONERS ---
 Route::resource('conditioners', ConditionerController::class)->only([
-    'index', 'store', 'update'
+    'index',
+    'store',
+    'update'
 ]);
 
 Route::post('conditioners/deactivate', [ConditionerController::class, 'deactivate']);
@@ -34,6 +38,8 @@ Route::post('conditioners/deactivate', [ConditionerController::class, 'deactivat
 // --- PHONES ---
 Route::apiResources([
     'phones' => PhoneController::class,
+    'problems' => PhoneProblemController::class,
+    'solutions' => PhoneSolutionController::class,
 ]);
 
 Route::post('/phones/activate', [PhoneController::class, 'activate']);

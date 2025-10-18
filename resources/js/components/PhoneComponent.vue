@@ -67,7 +67,7 @@
           <div class="mb-3">
             <label for="createStatus" class="form-label">Статус</label>
             <select class="form-select" v-model="newPhone.status">
-              <option value="">Выберите статус:</option>
+              <option value="" style="color:red">Выберите статус:</option>
               <option value="1">Активен</option>
               <option value="0">Неактивен</option>
             </select>
@@ -131,7 +131,7 @@
           <div class="mb-3">
             <label for="editStatus" class="form-label">Статус</label>
             <select class="form-select" v-model="currentPhone.status">
-              <option selected value="">Выберите статус:</option>
+              <option selected value="" style="color:red">Выберите статус:</option>
               <option value="1">Активен</option>
               <option value="0">Неактивен</option>
             </select>

@@ -1,13 +1,15 @@
 import ComputerComponent from "./components/ComputerComponent.vue";
 import ConditionerComponent from "./components/ConditionerComponent.vue";
 import PhoneComponent from "./components/PhoneComponent.vue";
+import PhoneProblemComponent from "./components/PhoneProblemComponent.vue";
+import PhoneSolutionComponent from "./components/PhoneSolutionComponent.vue";
 import PrinterComponent from "./components/PrinterComponent.vue";
 import TabletComponent from "./components/TabletComponent.vue";
 
 export const routes = [
     {
         path: '/printers',
-        component: PrinterComponent
+        component: PrinterComponent  
     },
     {
         path: '/computers',
@@ -16,6 +18,14 @@ export const routes = [
     {
         path: '/phones',
         component: PhoneComponent
+    },
+    {
+        path: '/problems',
+        component: PhoneProblemComponent
+    },
+    {
+        path: '/solutions',
+        component: PhoneSolutionComponent
     },
     {
         path: '/conditioners',

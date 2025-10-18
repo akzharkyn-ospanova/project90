@@ -19,10 +19,17 @@
             <router-link to="/computers" class="nav-link" aria-disabled="false" href="#">
               <button type="button" class="btn btn-outline-success"><b>Компьютеры</b></button></router-link>
           </li>
-          <li class="nav-item d-flex flex-column align-items-center">
-            <i class="fa-solid fa-mobile-screen-button fa-2x" style="color: #FFD43B;"></i>
-            <router-link to="/phones" class="nav-link" aria-disabled="false" href="#">
-              <button type="button" class="btn btn-outline-warning"><b>Телефоны</b></button></router-link>
+          <li class="nav-item d-flex flex-column align-items-center" style="position: relative;">
+            <i class="fa-solid fa-mobile-screen-button fa-2x" style="color: #FFD43B; margin-bottom: 8px;"></i>
+            <button type="button" class="btn btn-outline-warning" @click="openDropdown"><b>Телефоны</b></button>
+            <div v-if="open" class="dropdown-menu show">
+              <router-link to="/phones" class="dropdown-item" @click="closeDropdown">
+                <i class="fa-solid fa-list-ol" style="color: #6a6a5c;"></i>Система заявок</router-link>
+              <router-link to="/problems" class="dropdown-item" @click="closeDropdown">
+                <i class="fa-solid fa-wrench" style="color: #6a6a5c;"></i>Справочник поломок</router-link>
+              <router-link to="/solutions" class="dropdown-item" @click="closeDropdown">
+                <i class="fa-solid fa-check" style="color: #6a6a5c;"></i>Справочник решений</router-link>
+            </div>
           </li>
           <li class="nav-item d-flex flex-column align-items-center">
             <i class="fa-solid fa-fan fa-2x" style="color: #d53939;"></i>
@@ -45,9 +52,22 @@
 
 <script>
 export default {
+  data() {
+    return {
+      open: false,
+    };
+  },
   mounted() {
     console.log('Component was mounted successfully');
     console.log("test");
+  },
+  methods: {
+    openDropdown() {
+      this.open = !this.open;
+    },
+    closeDropdown() {
+      this.open = false;
+    },
   }
 }
 </script>
