@@ -9,6 +9,11 @@ use App\Http\Controllers\PhoneController;
 
 // === Наш контроллер ===
 use App\Http\Controllers\ComputerController;
+// Проблемы для кондиционеров
+use App\Http\Controllers\ProblemConditionerController;
+use App\Http\Controllers\SolutionConditionerCon;
+use App\Http\Controllers\SolutionConditionerController;
+use App\Models\SolutionConditioner;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,8 +32,16 @@ Route::patch('/edit', [PrinterController::class, 'edit']);
 Route::resource('conditioners', ConditionerController::class)->only([
     'index', 'store', 'update'
 ]);
-
 Route::post('conditioners/deactivate', [ConditionerController::class, 'deactivate']);
+
+Route::resource('problem-conditioners', ProblemConditionerController::class)
+    ->only(['index', 'store', 'update']);
+Route::post('problem-conditioners/delete/{problem}', [ProblemConditionerController::class, 'softDelete']);
+
+
+Route::resource('solution-conditioners', SolutionConditionerController::class)
+    ->only(['index', 'store', 'update']);
+Route::post('solution-conditioners/delete/{solution}', [SolutionConditionerController::class, 'softDelete']);
 
 
 // --- PHONES ---

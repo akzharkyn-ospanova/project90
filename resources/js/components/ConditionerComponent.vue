@@ -245,7 +245,7 @@ export default {
             } else if (modal === "edit") {
                 this.editModal = !this.editModal;
                 if (conditioner) {
-                    this.currentConditioner = { ...conditioner }; // копируем, чтобы v-model не портил таблицу
+                    this.currentConditioner = { ...conditioner };
                 }
             }
         },
