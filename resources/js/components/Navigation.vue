@@ -22,7 +22,7 @@
           <li class="nav-item d-flex flex-column align-items-center" style="position: relative;">
             <i class="fa-solid fa-mobile-screen-button fa-2x" style="color: #FFD43B; margin-bottom: 8px;"></i>
             <button type="button" class="btn btn-outline-warning" @click="openDropdown"><b>Телефоны</b></button>
-            <div v-if="open" class="dropdown-menu show">
+            <div v-if="open" class="dropdown-menu show" style="position: absolute; top: 100%;">
               <router-link to="/phones" class="dropdown-item" @click="closeDropdown">
                 <i class="fa-solid fa-list-ol" style="color: #6a6a5c;"></i>Система заявок</router-link>
               <router-link to="/problems" class="dropdown-item" @click="closeDropdown">

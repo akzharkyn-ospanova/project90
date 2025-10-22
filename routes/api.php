@@ -8,8 +8,6 @@ use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\PhoneProblemController;
 use App\Http\Controllers\PhoneSolutionController;
-
-// === Наш контроллер ===
 use App\Http\Controllers\ComputerController;
 
 /*
