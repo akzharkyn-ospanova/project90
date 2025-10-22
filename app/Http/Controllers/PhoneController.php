@@ -34,12 +34,7 @@ class PhoneController extends Controller
     public function update(PhoneRequest $request): JsonResponse
     {
         $phone = Phone::find($request->id);
-        $phone->update([
-            'status' => $request->status,
-            'system_id' => $request->system_id,
-            'address' => $request->address,
-            'serial_number' => $request->serial_number,
-        ]);
+        $phone->update($request->validated());
 
         return $this->getResponse();
     }

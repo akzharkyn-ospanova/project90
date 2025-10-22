@@ -1,24 +1,22 @@
 <?php
 
 namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-use App\Http\Requests\SolutionConditionerRequest;
-use App\Models\SolutionConditioner;
+use App\Http\Requests\ConditionerSolutionRequest;
+use App\Models\ConditionerSolution;
 use Illuminate\Http\JsonResponse;
 
-class SolutionConditionerController extends Controller
+class ConditionerSolutionController extends Controller
 {
     public function index(): JsonResponse
     {
         return $this->getResponse();
     }
 
-    public function store(SolutionConditionerRequest $request): JsonResponse
+    public function store(ConditionerSolutionRequest $request): JsonResponse
     {
         $request->validated();
 
-        SolutionConditioner::create([
+        ConditionerSolution::create([
             'problem_id' => $request->problem_id,
             'title' => $request->title,
         ]);
@@ -26,11 +24,11 @@ class SolutionConditionerController extends Controller
         return $this->getResponse();
     }
 
-    public function update(SolutionConditionerRequest $request, $id): JsonResponse
+    public function update(ConditionerSolutionRequest $request, $id): JsonResponse
     {
         $request->validated();
 
-        $solution = SolutionConditioner::find($id);
+        $solution = ConditionerSolution::find($id);
 
         if (!$solution) {
             return response()->json(['message' => 'Решение не найдено'], 404);
@@ -46,7 +44,7 @@ class SolutionConditionerController extends Controller
 
     public function softDelete($id): JsonResponse
     {
-        $solution = SolutionConditioner::find($id);
+        $solution = ConditionerSolution::find($id);
 
         if (!$solution) {
             return response()->json(['message' => 'Решение не найдено'], 404);
@@ -59,15 +57,25 @@ class SolutionConditionerController extends Controller
     }
 
     private function getResponse(): JsonResponse
-    {
-         $solutions = SolutionConditioner::with('problem')
-            ->where('is_deleted', false)
-            ->get();
+{
+    $solutions = ConditionerSolution::with('conditionerProblem')
+        ->where('is_deleted', false)
+        ->get()
+        ->map(function ($solution) {
+            return [
+                'id' => $solution->id,
+                'title' => $solution->title,
+                'problem' => $solution->conditionerProblem ? $solution->conditionerProblem->title : null,
+                'created_at' => $solution->created_at,
+                'updated_at' => $solution->updated_at,
+            ];
+        });
 
-        return response()->json([
-            'status' => true,
-            'message' => "Success",
-            'solutions' => $solutions
-        ]);
-    }
+    return response()->json([
+        'status' => true,
+        'solutions' => $solutions,
+    ]);
+}
+
+
 }

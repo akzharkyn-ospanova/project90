@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class SolutionConditioner extends Model
+class ConditionerSolution extends Model
 {
     use HasFactory;
 
@@ -16,8 +16,8 @@ class SolutionConditioner extends Model
         'created_at' => 'datetime:Y-m-d H:i:s',
         'updated_at' => 'datetime:Y-m-d H:i:s'
     ];
-    public function problem()
+    public function conditionerProblem()
     {
-        return $this->belongsTo(ProblemConditioner::class, 'problem_id');
+        return $this->belongsTo(ConditionerProblem::class, 'problem_id');
     }
 }

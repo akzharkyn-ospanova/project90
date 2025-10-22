@@ -6,14 +6,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PrinterController;
 use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\PhoneController;
-
-// === Наш контроллер ===
+use App\Http\Controllers\PhoneProblemController;
+use App\Http\Controllers\PhoneSolutionController;
 use App\Http\Controllers\ComputerController;
 // Проблемы для кондиционеров
-use App\Http\Controllers\ProblemConditionerController;
-use App\Http\Controllers\SolutionConditionerCon;
-use App\Http\Controllers\SolutionConditionerController;
-use App\Models\SolutionConditioner;
+use App\Http\Controllers\ConditionerProblemController;
+use App\Http\Controllers\ConditionerSolutionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,23 +28,27 @@ Route::patch('/edit', [PrinterController::class, 'edit']);
 
 // --- CONDITIONERS ---
 Route::resource('conditioners', ConditionerController::class)->only([
-    'index', 'store', 'update'
+    'index',
+    'store',
+    'update'
 ]);
 Route::post('conditioners/deactivate', [ConditionerController::class, 'deactivate']);
 
-Route::resource('problem-conditioners', ProblemConditionerController::class)
+Route::resource('conditioner-problems', ConditionerProblemController::class)
     ->only(['index', 'store', 'update']);
-Route::post('problem-conditioners/delete/{problem}', [ProblemConditionerController::class, 'softDelete']);
+Route::post('conditioner-problems/delete/{problem}', [ConditionerProblemController::class, 'softDelete']);
 
 
-Route::resource('solution-conditioners', SolutionConditionerController::class)
+Route::resource('conditioner-solutions', ConditionerSolutionController::class)
     ->only(['index', 'store', 'update']);
-Route::post('solution-conditioners/delete/{solution}', [SolutionConditionerController::class, 'softDelete']);
+Route::post('conditioner-solutions/delete/{solution}', [ConditionerSolutionController::class, 'softDelete']);
 
 
 // --- PHONES ---
 Route::apiResources([
     'phones' => PhoneController::class,
+    'problems' => PhoneProblemController::class,
+    'solutions' => PhoneSolutionController::class,
 ]);
 
 Route::post('/phones/activate', [PhoneController::class, 'activate']);

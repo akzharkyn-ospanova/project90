@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class SolutionConditionerRequest extends FormRequest
+class ConditionerProblemRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -23,7 +23,7 @@ class SolutionConditionerRequest extends FormRequest
     {
         return [
             'title' => 'required|string|max:50',
-            'problem_id' => 'required|exists:problem_conditioners,id',
+            'description' => 'required|string|max:255'
         ];
     }
 }

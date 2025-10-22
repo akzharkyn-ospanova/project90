@@ -2,23 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Http\Requests\ProblemConditionerRequest;
-use App\Models\ProblemConditioner;
+use App\Http\Requests\ConditionerProblemRequest;
+use App\Models\ConditionerProblem;
 use Illuminate\Http\JsonResponse;
 
-class ProblemConditionerController extends Controller
+class ConditionerProblemController extends Controller
 {
     public function index(): JsonResponse
     {
         return $this->getResponse();
     }
 
-    public function store(ProblemConditionerRequest $request): JsonResponse
+    public function store(ConditionerProblemRequest $request): JsonResponse
     {
         $request->validated();
 
-        ProblemConditioner::create([
+        ConditionerProblem::create([
             'title' => $request->title,
             'description' => $request->description,
         ]);
@@ -26,11 +25,11 @@ class ProblemConditionerController extends Controller
         return $this->getResponse();
     }
 
-    public function update(ProblemConditionerRequest $request, $id): JsonResponse
+    public function update(ConditionerProblemRequest $request, $id): JsonResponse
     {
         $request->validated();
 
-        $problem = ProblemConditioner::find($id);
+        $problem = ConditionerProblem::find($id);
 
         if (!$problem) {
             return response()->json(['message' => 'Проблема не найдена'], 404);
@@ -46,7 +45,7 @@ class ProblemConditionerController extends Controller
 
     public function softDelete($id): JsonResponse
     {
-        $problem = ProblemConditioner::find($id);
+        $problem = ConditionerProblem::find($id);
 
         if (!$problem) {
             return response()->json(['message' => 'Проблема не найдена'], 404);
@@ -60,12 +59,12 @@ class ProblemConditionerController extends Controller
 
     private function getResponse(): JsonResponse
     {
-        $problems = ProblemConditioner::where('is_deleted', false)->get();
+        $problems = ConditionerProblem::where('is_deleted', false)->get();
 
         return response()->json([
             'status' => true,
             'message' => "Success",
-            'problems' => $problems
+            'conditionerProblems' => $problems
         ]);
     }
 }

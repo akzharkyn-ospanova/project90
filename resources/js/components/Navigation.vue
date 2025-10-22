@@ -13,6 +13,7 @@
             >
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse" id="navbarText">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item d-flex flex-column align-items-center">
@@ -20,108 +21,130 @@
                             class="fa-solid fa-print fa-2x"
                             style="color: #63bde3"
                         ></i>
-                        <router-link
-                            to="/printers"
-                            class="nav-link"
-                            aria-disabled="false"
-                            href="#"
-                        >
+                        <router-link to="/printers" class="nav-link">
                             <button type="button" class="btn btn-outline-info">
                                 <b>Принтеры</b>
                             </button>
                         </router-link>
                     </li>
+
                     <li class="nav-item d-flex flex-column align-items-center">
                         <i
                             class="fa-solid fa-computer fa-2x"
                             style="color: #96df77"
                         ></i>
-                        <router-link
-                            to="/computers"
-                            class="nav-link"
-                            aria-disabled="false"
-                            href="#"
-                        >
+                        <router-link to="/computers" class="nav-link">
                             <button
                                 type="button"
                                 class="btn btn-outline-success"
                             >
                                 <b>Компьютеры</b>
-                            </button></router-link
-                        >
+                            </button>
+                        </router-link>
                     </li>
-                    <li class="nav-item d-flex flex-column align-items-center">
+
+                    <li
+                        class="nav-item d-flex flex-column align-items-center"
+                        style="position: relative"
+                    >
                         <i
                             class="fa-solid fa-mobile-screen-button fa-2x"
-                            style="color: #ffd43b"
+                            style="color: #ffd43b; margin-bottom: 8px"
                         ></i>
-                        <router-link
-                            to="/phones"
-                            class="nav-link"
-                            aria-disabled="false"
-                            href="#"
-                        >
-                            <button
-                                type="button"
-                                class="btn btn-outline-warning"
-                            >
-                                <b>Телефоны</b>
-                            </button></router-link
-                        >
-                    </li>
-                    <li
-                        class="nav-item d-flex flex-column align-items-center position-relative"
-                    >
-                        <i class="fa-solid fa-fan fa-2x text-danger"></i>
-
                         <button
-                            class="btn btn-outline-danger mt-2 d-flex align-items-center"
-                            @click="showDropdown = !showDropdown"
+                            type="button"
+                            class="btn btn-outline-warning"
+                            @click="openDropdown"
                         >
-                            <b>Кондиционеры</b>
-                            <i class="ms-1 fa-solid fa-angle-down"></i>
+                            <b>Телефоны</b>
                         </button>
-
-                        <ul
-                            v-show="showDropdown"
-                            class="dropdown-menu mt-2 shadow"
+                        <div
+                            v-if="open"
+                            class="dropdown-menu show"
                             style="
-                                display: block;
                                 position: absolute;
                                 top: 100%;
-                                left: 50%;
-                                transform: translateX(-50%);
+                                left: 0;
                                 z-index: 1000;
                             "
                         >
-                            <li>
-                                <router-link
-                                    class="dropdown-item"
-                                    to="/conditioners"
-                                    @click="showDropdown = false"
-                                >
-                                    Кондиционеры
-                                </router-link>
-                            </li>
-                            <li>
-                                <router-link
-                                    class="dropdown-item"
-                                    to="/conditioners/problems"
-                                    @click="showDropdown = false"
-                                >
-                                    Проблемы
-                                </router-link>
-                            </li>
-                            <li>
-                                <router-link
-                                    class="dropdown-item"
-                                    to="/conditioners/solutions"
-                                    @click="showDropdown = false"
-                                >
-                                    Решения
-                                </router-link>
-                            </li>
-                        </ul>
+                            <router-link
+                                to="/phones"
+                                class="dropdown-item"
+                                @click="closeDropdown"
+                            >
+                                <i
+                                    class="fa-solid fa-list-ol"
+                                    style="color: #6a6a5c"
+                                ></i>
+                                Система заявок
+                            </router-link>
+                            <router-link
+                                to="/problems"
+                                class="dropdown-item"
+                                @click="closeDropdown"
+                            >
+                                <i
+                                    class="fa-solid fa-wrench"
+                                    style="color: #6a6a5c"
+                                ></i>
+                                Справочник поломок
+                            </router-link>
+                            <router-link
+                                to="/solutions"
+                                class="dropdown-item"
+                                @click="closeDropdown"
+                            >
+                                <i
+                                    class="fa-solid fa-check"
+                                    style="color: #6a6a5c"
+                                ></i>
+                                Справочник решений
+                            </router-link>
+                        </div>
+                    </li>
+
+                    <li
+                        class="nav-item d-flex flex-column align-items-center"
+                        style="position: relative"
+                    >
+                        <i class="fa-solid fa-fan fa-2x text-danger"></i>
+                        <button
+                            type="button"
+                            class="btn btn-outline-danger mt-2"
+                            @click="openDropdownConditioners"
+                        >
+                            <b>Кондиционеры</b>
+                        </button>
+                        <div
+                            v-if="openConditioners"
+                            class="dropdown-menu show"
+                            style="
+                                position: absolute;
+                                top: 100%;
+                                left: 0;
+                                z-index: 1000;
+                            "
+                        >
+                            <router-link
+                                to="/conditioners"
+                                class="dropdown-item"
+                                @click="closeDropdownConditioners"
+                                >Кондиционеры</router-link
+                            >
+                            <router-link
+                                to="/conditioners/problems"
+                                class="dropdown-item"
+                                @click="closeDropdownConditioners"
+                                >Проблемы</router-link
+                            >
+                            <router-link
+                                to="/conditioners/solutions"
+                                class="dropdown-item"
+                                @click="closeDropdownConditioners"
+                                >Решения</router-link
+                            >
+                        </div>
                     </li>
 
                     <li class="nav-item d-flex flex-column align-items-center">
@@ -129,36 +152,41 @@
                             class="fa-solid fa-tablet-button fa-2x"
                             style="color: #7f296f"
                         ></i>
-                        <router-link
-                            to="/tablets"
-                            class="nav-link"
-                            aria-disabled="false"
-                            href="#"
-                        >
+                        <router-link to="/tablets" class="nav-link">
                             <button type="button" class="btn btn-outline-dark">
                                 <b>Планшеты</b>
-                            </button></router-link
-                        >
+                            </button>
+                        </router-link>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
-    <div>
-        <router-view></router-view>
-    </div>
+    <router-view></router-view>
 </template>
 
 <script>
 export default {
     data() {
         return {
-            showDropdown: false,
+            open: false,
+            openConditioners: false,
         };
     },
-    mounted() {
-        console.log("Component was mounted successfully");
-        console.log("test");
+    methods: {
+        openDropdown() {
+            this.open = !this.open;
+        },
+        closeDropdown() {
+            this.open = false;
+        },
+
+        openDropdownConditioners() {
+            this.openConditioners = !this.openConditioners;
+        },
+        closeDropdownConditioners() {
+            this.openConditioners = false;
+        },
     },
 };
 </script>

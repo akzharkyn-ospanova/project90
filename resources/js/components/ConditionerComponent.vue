@@ -186,6 +186,7 @@
                 <MDBBtn color="primary" @click="save('edit')">Сохранить</MDBBtn>
             </MDBModalFooter>
         </MDBModal>
+        <router-view></router-view>
     </div>
 </template>
 
