@@ -43,7 +43,8 @@ class ConditionerProblemController extends Controller
         return $this->getResponse();
     }
 
-    public function softDelete($id): JsonResponse
+    
+    public function destroy($id): JsonResponse
     {
         $problem = ConditionerProblem::find($id);
 
@@ -51,15 +52,14 @@ class ConditionerProblemController extends Controller
             return response()->json(['message' => 'Проблема не найдена'], 404);
         }
 
-        $problem->is_deleted = true;
-        $problem->save();
+        $problem->delete(); 
 
         return $this->getResponse();
     }
 
     private function getResponse(): JsonResponse
     {
-        $problems = ConditionerProblem::where('is_deleted', false)->get();
+        $problems = ConditionerProblem::all();
 
         return response()->json([
             'status' => true,

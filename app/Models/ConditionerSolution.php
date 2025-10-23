@@ -9,7 +9,7 @@ class ConditionerSolution extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'is_deleted', 'problem_id'];
+    protected $fillable = ['title', 'problem_id'];
 
 
     protected $casts = [

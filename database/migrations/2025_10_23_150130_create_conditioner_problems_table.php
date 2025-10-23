@@ -15,7 +15,6 @@ return new class extends Migration
                 $table->id();
                 $table->string('title', 50);
                 $table->string('description', 255);
-                $table->boolean('is_deleted')->default(false);
                 $table->timestamps();
         });
     }

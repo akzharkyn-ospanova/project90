@@ -27,8 +27,8 @@
                     <td>{{ solution.title }}</td>
                     <td>
                        <td>
-                    {{ solution.problem ? solution.problem : "—" }}
-                    </td>
+  {{ solution.conditioner_problem?.title ?? "—" }}
+</td>
 
                     </td>
 
@@ -254,15 +254,15 @@ export default {
         },
 
         deleteSolution() {
-            const id = this.currentConditionerSolutionForDelete.id;
-            axios
-                .post(`/api/conditioner-solutions/delete/${id}`)
-                .then((response) => {
-                    this.conditionerSolutions = response.data.solutions;
-                    this.showModal("delete");
-                })
-                .catch((error) => console.log(error));
-        },
+    const id = this.currentConditionerSolutionForDelete.id;
+    axios
+        .delete(`/api/conditioner-solutions/${id}`)
+        .then((response) => {
+            this.conditionerSolutions = response.data.solutions;
+            this.showModal("delete");
+        })
+        .catch((error) => console.log(error));
+}
     },
 };
 </script>

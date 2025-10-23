@@ -9,7 +9,7 @@ class ConditionerProblem extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'description', 'is_deleted'];
+    protected $fillable = ['title', 'description'];
 
     protected $casts = [
         'created_at' => 'datetime:Y-m-d H:i:s',

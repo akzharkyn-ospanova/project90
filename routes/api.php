@@ -35,13 +35,11 @@ Route::resource('conditioners', ConditionerController::class)->only([
 Route::post('conditioners/deactivate', [ConditionerController::class, 'deactivate']);
 
 Route::resource('conditioner-problems', ConditionerProblemController::class)
-    ->only(['index', 'store', 'update']);
-Route::post('conditioner-problems/delete/{problem}', [ConditionerProblemController::class, 'softDelete']);
+    ->only(['index', 'store', 'update', 'destroy']);
 
 
 Route::resource('conditioner-solutions', ConditionerSolutionController::class)
-    ->only(['index', 'store', 'update']);
-Route::post('conditioner-solutions/delete/{solution}', [ConditionerSolutionController::class, 'softDelete']);
+    ->only(['index', 'store', 'update', 'destroy']);
 
 
 // --- PHONES ---

@@ -106,7 +106,7 @@
 
                     <li
                         class="nav-item d-flex flex-column align-items-center"
-                        style="position: relative"
+                        style="position: relative; margin-left: 10px"
                     >
                         <i class="fa-solid fa-fan fa-2x text-danger"></i>
                         <button

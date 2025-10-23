@@ -11,11 +11,10 @@ return new class extends Migration
      */
    public function up(): void
 {
-    Schema::create('conditioners_solution', function (Blueprint $table) {
+    Schema::create('conditioner_solutions', function (Blueprint $table) {
         $table->id();
-        $table->foreignId('problem_id')->constrained('conditioners_problem')->onDelete('cascade');
+        $table->foreignId('problem_id')->constrained('conditioner_problems')->onDelete('cascade');
         $table->string('title', 50);
-        $table->boolean('is_deleted')->default(false);
         $table->timestamps();
     });
 }
@@ -26,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('conditioners_solutions');
+        Schema::dropIfExists('conditioner_solutions');
     }
 };

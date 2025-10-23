@@ -216,7 +216,7 @@ export default {
         deleteProblem() {
             const id = this.currentConditionerProblemForDelete.id;
             axios
-                .post(`/api/conditioner-problems/delete/${id}`)
+                .delete(`/api/conditioner-problems/${id}`)
                 .then((response) => {
                     this.conditionerProblems =
                         response.data.conditionerProblems;

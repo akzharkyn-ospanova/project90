@@ -42,7 +42,7 @@ class ConditionerSolutionController extends Controller
         return $this->getResponse();
     }
 
-    public function softDelete($id): JsonResponse
+    public function destroy($id): JsonResponse
     {
         $solution = ConditionerSolution::find($id);
 
@@ -50,8 +50,7 @@ class ConditionerSolutionController extends Controller
             return response()->json(['message' => 'Решение не найдено'], 404);
         }
 
-        $solution->is_deleted = true;
-        $solution->save();
+        $solution->delete();
 
         return $this->getResponse();
     }
@@ -59,23 +58,15 @@ class ConditionerSolutionController extends Controller
     private function getResponse(): JsonResponse
 {
     $solutions = ConditionerSolution::with('conditionerProblem')
-        ->where('is_deleted', false)
-        ->get()
-        ->map(function ($solution) {
-            return [
-                'id' => $solution->id,
-                'title' => $solution->title,
-                'problem' => $solution->conditionerProblem ? $solution->conditionerProblem->title : null,
-                'created_at' => $solution->created_at,
-                'updated_at' => $solution->updated_at,
-            ];
-        });
+    
+        ->get();
 
     return response()->json([
         'status' => true,
         'solutions' => $solutions,
     ]);
 }
+
 
 
 }
