@@ -1,5 +1,7 @@
 import ComputerComponent from "./components/ComputerComponent.vue";
 import ConditionerComponent from "./components/ConditionerComponent.vue";
+import ConditionerProblemComponent from "./components/ConditionerProblemComponent.vue";
+import ConditionerSolutionComponent from "./components/ConditionerSolutionComponent.vue";
 import PhoneComponent from "./components/PhoneComponent.vue";
 import PhoneProblemComponent from "./components/PhoneProblemComponent.vue";
 import PhoneSolutionComponent from "./components/PhoneSolutionComponent.vue";
@@ -8,31 +10,40 @@ import TabletComponent from "./components/TabletComponent.vue";
 
 export const routes = [
     {
-        path: '/printers',
-        component: PrinterComponent  
+        path: "/printers",
+        component: PrinterComponent,
     },
     {
-        path: '/computers',
-        component: ComputerComponent
+        path: "/computers",
+        component: ComputerComponent,
     },
     {
-        path: '/phones',
-        component: PhoneComponent
+        path: "/phones",
+        component: PhoneComponent,
     },
     {
-        path: '/problems',
-        component: PhoneProblemComponent
+        path: "/problems",
+        component: PhoneProblemComponent,
     },
     {
-        path: '/solutions',
-        component: PhoneSolutionComponent
+        path: "/solutions",
+        component: PhoneSolutionComponent,
     },
     {
-        path: '/conditioners',
-        component: ConditionerComponent
+        path: "/conditioners",
+        component: ConditionerComponent,
     },
     {
-        path: '/tablets',
-        component: TabletComponent
-    }
-]
+        path: "/conditioners/problems",
+        component: ConditionerProblemComponent,
+    },
+    {
+        path: "/conditioners/solutions",
+        component: ConditionerSolutionComponent,
+    },
+
+    {
+        path: "/tablets",
+        component: TabletComponent,
+    },
+];
