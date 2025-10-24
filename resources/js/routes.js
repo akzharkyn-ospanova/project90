@@ -6,12 +6,22 @@ import PhoneComponent from "./components/PhoneComponent.vue";
 import PhoneProblemComponent from "./components/PhoneProblemComponent.vue";
 import PhoneSolutionComponent from "./components/PhoneSolutionComponent.vue";
 import PrinterComponent from "./components/PrinterComponent.vue";
+import PrinterProblems from "./components/PrinterProblems.vue";
 import TabletComponent from "./components/TabletComponent.vue";
+import PrinterSolutions from "./components/PrinterSolutions.vue";
 
 export const routes = [
     {
         path: "/printers",
         component: PrinterComponent,
+    },
+    {
+        path: "/printers/problems",
+        component: PrinterProblems,
+    },
+    {
+        path: "/printers/solutions",
+        component: PrinterSolutions,
     },
     {
         path: "/computers",
