@@ -7,17 +7,43 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarText">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-3">
           <li class="nav-item d-flex flex-column align-items-center">
             <i class="fa-solid fa-print fa-2x" style="color: #63bde3;"></i>
             <router-link to="/printers" class="nav-link" aria-disabled="false" href="#">
               <button type="button" class="btn btn-outline-info"><b>Принтеры</b></button>
             </router-link>
           </li>
-          <li class="nav-item d-flex flex-column align-items-center">
-            <i class="fa-solid fa-computer fa-2x" style="color: #96df77;"></i>
-            <router-link to="/computers" class="nav-link" aria-disabled="false" href="#">
-              <button type="button" class="btn btn-outline-success"><b>Компьютеры</b></button></router-link>
+          <li class="nav-item d-flex flex-column align-items-center" style="position: relative;">
+            <i class="fa-solid fa-computer fa-2x" style="color: #96df77; margin-bottom: 8px;"></i>
+            <button type="button" class="btn btn-outline-success"
+              @click="toggleComputersDropdown"><b>Компьютеры</b></button>
+            <div v-if="openComputers" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+              style="position: absolute; top: 105%; background: #f8f9fa; min-width: 230px;">
+              <router-link to="/computers"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition: all 0.2s; color: #1e293b;" @mouseover="event.target.style.background = '#e0f2fe'"
+                @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
+                <i class="fa-solid fa-clipboard-list" style="color: #2563eb;"></i>
+                Система заявок
+              </router-link>
+
+              <router-link to="/computer/problems"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition: all 0.2s; color: #1e293b;" @mouseover="event.target.style.background = '#fef3c7'"
+                @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
+                <i class="fa-solid fa-screwdriver-wrench" style="color: #d97706;"></i>
+                Справочник поломок
+              </router-link>
+
+              <router-link to="/computer/solutions"
+                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                style="transition: all 0.2s; color: #1e293b;" @mouseover="event.target.style.background = '#dcfce7'"
+                @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
+                <i class="fa-solid fa-lightbulb" style="color: #16a34a;"></i>
+                Справочник решений
+              </router-link>
+            </div>
           </li>
           <li class="nav-item d-flex flex-column align-items-center" style="position: relative;">
             <i class="fa-solid fa-mobile-screen-button fa-2x" style="color: #FFD43B; margin-bottom: 8px;"></i>
@@ -55,6 +81,7 @@ export default {
   data() {
     return {
       open: false,
+      openComputers: false,
     };
   },
   mounted() {
@@ -67,6 +94,12 @@ export default {
     },
     closeDropdown() {
       this.open = false;
+    },
+    toggleComputersDropdown() {
+      this.openComputers = !this.openComputers;
+    },
+    closeComputersDropdown() {
+      this.openComputers = false;
     },
   }
 }
