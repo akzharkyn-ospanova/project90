@@ -16,16 +16,23 @@
 
             <div class="collapse navbar-collapse" id="navbarText">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item d-flex flex-column align-items-center">
-                        <i
-                            class="fa-solid fa-print fa-2x"
-                            style="color: #63bde3"
-                        ></i>
-                        <router-link to="/printers" class="nav-link">
-                            <button type="button" class="btn btn-outline-info">
-                                <b>Принтеры</b>
-                            </button>
-                        </router-link>
+                    <li class="nav-item d-flex flex-column align-items-center" style="position: relative">
+                        <i class="fa-solid fa-print fa-2x" style="color: #2c8ae8"></i>
+                        <button type="button" class="btn btn-outline-info mt-2" @click="openDropdownPrinters">
+                            <b>Принтеры</b>
+                        </button>
+
+                        <div v-if="openPrinters" class="dropdown-menu show" style="position: absolute; top: 100%; left: 0; z-index: 1000; ">
+                            <router-link to="/printers" class="dropdown-item" @click="closeDropdownPrinters">
+                                Список принтеров
+                            </router-link>
+                            <router-link to="/printers/problems" class="dropdown-item" @click="closeDropdownPrinters">
+                                Проблемы принтеров
+                            </router-link>
+                            <router-link to="/printers/solutions" class="dropdown-item" @click="closeDropdownPrinters">
+                                Решения проблем
+                            </router-link>
+                        </div>
                     </li>
 
                     <li class="nav-item d-flex flex-column align-items-center">
@@ -171,6 +178,7 @@ export default {
         return {
             open: false,
             openConditioners: false,
+            openPrinters: false,
         };
     },
     methods: {
@@ -186,6 +194,12 @@ export default {
         },
         closeDropdownConditioners() {
             this.openConditioners = false;
+        },
+        openDropdownPrinters() {
+            this.openPrinters = !this.openPrinters;
+        },
+        closeDropdownPrinters() {
+            this.openPrinters = false;
         },
     },
 };
