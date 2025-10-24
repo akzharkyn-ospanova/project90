@@ -186,6 +186,7 @@
                 <MDBBtn color="primary" @click="save('edit')">Сохранить</MDBBtn>
             </MDBModalFooter>
         </MDBModal>
+        <router-view></router-view>
     </div>
 </template>
 
@@ -245,7 +246,7 @@ export default {
             } else if (modal === "edit") {
                 this.editModal = !this.editModal;
                 if (conditioner) {
-                    this.currentConditioner = { ...conditioner }; // копируем, чтобы v-model не портил таблицу
+                    this.currentConditioner = { ...conditioner };
                 }
             }
         },
