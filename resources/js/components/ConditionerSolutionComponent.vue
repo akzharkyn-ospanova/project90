@@ -25,12 +25,7 @@
                 <tr v-for="solution in conditionerSolutions" :key="solution.id">
                     <th>{{ solution.id }}</th>
                     <td>{{ solution.title }}</td>
-                    <td>
-                       <td>
-  {{ solution.conditioner_problem?.title ?? "—" }}
-</td>
-
-                    </td>
+                    <td>{{ solution.conditioner_problem?.title ?? "—" }}</td>
 
                     <td>{{ solution.created_at }}</td>
                     <td>{{ solution.updated_at }}</td>
@@ -40,12 +35,6 @@
                             @click="showModal('edit', solution)"
                         >
                             Редактировать
-                        </button>
-                        <button
-                            class="btn btn-sm btn-danger ms-1"
-                            @click="showModal('delete', solution)"
-                        >
-                            Удалить
                         </button>
                     </td>
                 </tr>
@@ -71,6 +60,9 @@
                             {{ problem.title }}
                         </option>
                     </select>
+                    <div id="createProblemIdHelp" class="form-text">
+                        Выберите проблему
+                    </div>
                 </div>
 
                 <div class="form-group mb-2">
@@ -81,6 +73,9 @@
                         placeholder="Введите решение"
                         v-model="newConditionerSolution.title"
                     />
+                    <small v-if="errors.title" class="text-danger">{{
+                        errors.title
+                    }}</small>
                 </div>
             </MDBModalBody>
             <MDBModalFooter>
@@ -122,6 +117,9 @@
                         placeholder="Введите решение"
                         v-model="currentConditionerSolution.title"
                     />
+                    <small v-if="errors.title" class="text-danger">{{
+                        errors.title
+                    }}</small>
                 </div>
             </MDBModalBody>
             <MDBModalFooter>
@@ -129,23 +127,6 @@
                     >Закрыть</MDBBtn
                 >
                 <MDBBtn color="primary" @click="save('edit')">Сохранить</MDBBtn>
-            </MDBModalFooter>
-        </MDBModal>
-        
-        <MDBModal v-model="deleteModal">
-            <MDBModalHeader>
-                <MDBModalTitle>Удалить решение</MDBModalTitle>
-            </MDBModalHeader>
-            <MDBModalBody>
-                Хотите удалить решение "{{
-                    currentConditionerSolutionForDelete.title
-                }}"?
-            </MDBModalBody>
-            <MDBModalFooter>
-                <MDBBtn color="secondary" @click="showModal('delete')"
-                    >Закрыть</MDBBtn
-                >
-                <MDBBtn color="danger" @click="deleteSolution">Удалить</MDBBtn>
             </MDBModalFooter>
         </MDBModal>
     </div>
@@ -177,11 +158,10 @@ export default {
             conditionerProblems: [],
             createModal: false,
             editModal: false,
-            deleteModal: false,
             currentConditionerSolution: null,
-            currentConditionerSolutionForDelete: null,
             selectedConditionerProblemId: null,
             newConditionerSolution: { title: "" },
+            errors: {},
         };
     },
     mounted() {
@@ -192,12 +172,12 @@ export default {
         loadSolutions() {
             axios
                 .get("/api/conditioner-solutions")
-                .then(
-                    (response) =>
-                        (this.conditionerSolutions = response.data.solutions)
-                )
+                .then((response) => {
+                    this.conditionerSolutions = response.data.solutions;
+                })
                 .catch((error) => console.log(error));
         },
+
         loadProblems() {
             axios
                 .get("/api/conditioner-problems")
@@ -212,22 +192,15 @@ export default {
         },
 
         showModal(modal, solution = null) {
+            this.errors = {};
             if (modal === "create") {
                 this.createModal = !this.createModal;
-                if (!this.createModal) {
+                if (!this.createModal)
                     this.newConditionerSolution = { title: "" };
-                    if (this.conditionerProblems.length > 0)
-                        this.selectedConditionerProblemId =
-                            this.conditionerProblems[0].id;
-                }
             } else if (modal === "edit") {
                 this.editModal = !this.editModal;
                 this.currentConditionerSolution =
                     this.editModal && solution ? { ...solution } : null;
-            } else if (modal === "delete") {
-                this.deleteModal = !this.deleteModal;
-                this.currentConditionerSolutionForDelete =
-                    this.deleteModal && solution ? { ...solution } : null;
             }
         },
 
@@ -239,6 +212,12 @@ export default {
                           problem_id: this.selectedConditionerProblemId,
                       }
                     : this.currentConditionerSolution;
+
+            this.errors = {};
+            if (!data.title) {
+                this.errors.title = "Название обязательно";
+                return;
+            }
 
             const request =
                 modal === "create"
@@ -252,17 +231,6 @@ export default {
                 })
                 .catch((error) => console.log(error));
         },
-
-        deleteSolution() {
-    const id = this.currentConditionerSolutionForDelete.id;
-    axios
-        .delete(`/api/conditioner-solutions/${id}`)
-        .then((response) => {
-            this.conditionerSolutions = response.data.solutions;
-            this.showModal("delete");
-        })
-        .catch((error) => console.log(error));
-}
     },
 };
 </script>

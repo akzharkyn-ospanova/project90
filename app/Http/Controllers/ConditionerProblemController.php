@@ -43,20 +43,7 @@ class ConditionerProblemController extends Controller
         return $this->getResponse();
     }
 
-    
-    public function destroy($id): JsonResponse
-    {
-        $problem = ConditionerProblem::find($id);
-
-        if (!$problem) {
-            return response()->json(['message' => 'Проблема не найдена'], 404);
-        }
-
-        $problem->delete(); 
-
-        return $this->getResponse();
-    }
-
+   
     private function getResponse(): JsonResponse
     {
         $problems = ConditionerProblem::all();

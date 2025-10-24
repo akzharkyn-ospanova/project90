@@ -42,19 +42,6 @@ class ConditionerSolutionController extends Controller
         return $this->getResponse();
     }
 
-    public function destroy($id): JsonResponse
-    {
-        $solution = ConditionerSolution::find($id);
-
-        if (!$solution) {
-            return response()->json(['message' => 'Решение не найдено'], 404);
-        }
-
-        $solution->delete();
-
-        return $this->getResponse();
-    }
-
     private function getResponse(): JsonResponse
 {
     $solutions = ConditionerSolution::with('conditionerProblem')

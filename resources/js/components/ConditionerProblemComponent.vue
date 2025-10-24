@@ -35,12 +35,6 @@
                         >
                             Редактировать
                         </button>
-                        <button
-                            class="btn btn-sm btn-danger ms-1"
-                            @click="showModal('delete', problem)"
-                        >
-                            Удалить
-                        </button>
                     </td>
                 </tr>
             </tbody>
@@ -59,6 +53,9 @@
                         v-model="newConditionerProblem.title"
                         placeholder="Название проблемы"
                     />
+                    <small v-if="errors.title" class="text-danger">{{
+                        errors.title
+                    }}</small>
                 </div>
                 <div class="form-group mb-2">
                     <label>Описание</label>
@@ -68,6 +65,9 @@
                         v-model="newConditionerProblem.description"
                         placeholder="Описание проблемы"
                     />
+                    <small v-if="errors.description" class="text-danger">{{
+                        errors.description
+                    }}</small>
                 </div>
             </MDBModalBody>
             <MDBModalFooter>
@@ -92,6 +92,9 @@
                         class="form-control"
                         v-model="currentConditionerProblem.title"
                     />
+                    <small v-if="errors.title" class="text-danger">{{
+                        errors.title
+                    }}</small>
                 </div>
                 <div class="form-group mb-2">
                     <label>Описание</label>
@@ -100,6 +103,9 @@
                         class="form-control"
                         v-model="currentConditionerProblem.description"
                     />
+                    <small v-if="errors.description" class="text-danger">{{
+                        errors.description
+                    }}</small>
                 </div>
             </MDBModalBody>
             <MDBModalFooter>
@@ -107,23 +113,6 @@
                     >Закрыть</MDBBtn
                 >
                 <MDBBtn color="primary" @click="save('edit')">Сохранить</MDBBtn>
-            </MDBModalFooter>
-        </MDBModal>
-
-        <MDBModal v-model="deleteModal">
-            <MDBModalHeader>
-                <MDBModalTitle>Удалить проблему</MDBModalTitle>
-            </MDBModalHeader>
-            <MDBModalBody>
-                Хотите удалить проблему "{{
-                    currentConditionerProblemForDelete.title
-                }}"?
-            </MDBModalBody>
-            <MDBModalFooter>
-                <MDBBtn color="secondary" @click="showModal('delete')"
-                    >Закрыть</MDBBtn
-                >
-                <MDBBtn color="danger" @click="deleteProblem">Удалить</MDBBtn>
             </MDBModalFooter>
         </MDBModal>
     </div>
@@ -158,6 +147,7 @@ export default {
             newConditionerProblem: { title: "", description: "" },
             currentConditionerProblem: { title: "", description: "" },
             currentConditionerProblemForDelete: { title: "" },
+            errors: {},
         };
     },
     mounted() {
@@ -175,6 +165,7 @@ export default {
         },
 
         showModal(modal, problem = null) {
+            this.errors = {};
             if (modal === "create") {
                 this.createModal = !this.createModal;
                 if (!this.createModal)
@@ -199,6 +190,20 @@ export default {
                 modal === "create"
                     ? this.newConditionerProblem
                     : this.currentConditionerProblem;
+
+            this.errors = {};
+
+            if (!data.title) {
+                this.errors.title = "Название обязательно";
+            }
+            if (!data.description) {
+                this.errors.description = "Описание обязательно";
+            }
+
+            if (this.errors.title || this.errors.description) {
+                return;
+            }
+
             const request =
                 modal === "create"
                     ? axios.post("/api/conditioner-problems", data)
@@ -209,18 +214,6 @@ export default {
                     this.conditionerProblems =
                         response.data.conditionerProblems;
                     this.showModal(modal);
-                })
-                .catch((error) => console.error(error));
-        },
-
-        deleteProblem() {
-            const id = this.currentConditionerProblemForDelete.id;
-            axios
-                .delete(`/api/conditioner-problems/${id}`)
-                .then((response) => {
-                    this.conditionerProblems =
-                        response.data.conditionerProblems;
-                    this.showModal("delete");
                 })
                 .catch((error) => console.error(error));
         },
