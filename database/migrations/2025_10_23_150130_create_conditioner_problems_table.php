@@ -11,7 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::rename('solutions_phones', 'phone_solutions');
+        Schema::create('conditioner_problems', function (Blueprint $table) {
+                $table->id();
+                $table->string('title', 50);
+                $table->string('description', 255);
+                $table->timestamps();
+        });
     }
 
     /**
@@ -19,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::rename('phone_solutions', 'solutions_phones');
+        Schema::dropIfExists('conditioner_problems');
     }
 };

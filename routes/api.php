@@ -9,6 +9,9 @@ use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\PhoneProblemController;
 use App\Http\Controllers\PhoneSolutionController;
 use App\Http\Controllers\ComputerController;
+// Проблемы для кондиционеров
+use App\Http\Controllers\ConditionerProblemController;
+use App\Http\Controllers\ConditionerSolutionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,8 +32,14 @@ Route::resource('conditioners', ConditionerController::class)->only([
     'store',
     'update'
 ]);
-
 Route::post('conditioners/deactivate', [ConditionerController::class, 'deactivate']);
+
+Route::resource('conditioner-problems', ConditionerProblemController::class)
+    ->only(['index', 'store', 'update']);
+
+
+Route::resource('conditioner-solutions', ConditionerSolutionController::class)
+    ->only(['index', 'store', 'update']);
 
 
 // --- PHONES ---
