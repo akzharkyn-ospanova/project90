@@ -8,9 +8,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('phone_solutions', function (Blueprint $table) {
+        Schema::create('solutions_phones', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('problem_id')->constrained('phone_solutions')->onDelete('cascade');
+            $table->foreignId('problem_id')->constrained('problems_phones')->onDelete('cascade');
             $table->string('title', 50);
             $table->timestamps();
         });
@@ -21,6 +21,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('phone_solutions');
+        Schema::dropIfExists('solutions_phones');
     }
 };

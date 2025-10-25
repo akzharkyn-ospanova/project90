@@ -32,12 +32,12 @@ export const routes = [
         component: PhoneComponent,
     },
     {
-        path: "/problems",
-        component: PhoneProblemComponent,
+        path: '/phones/problems',
+        component: PhoneProblemComponent
     },
     {
-        path: "/solutions",
-        component: PhoneSolutionComponent,
+        path: '/phones/solutions',
+        component: PhoneSolutionComponent
     },
     {
         path: "/conditioners",
