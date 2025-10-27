@@ -28,7 +28,6 @@ class ComputerController extends Controller
         return $this->getResponse();
     }
 
-    // PATCH /api/computers/{computer}
     public function update(ComputerRequest $request, Computer $computer): JsonResponse
     {
         $data = $request->validated();

@@ -33,11 +33,14 @@
                     <!-- COMPUTERS -->
                     <li class="nav-item d-flex flex-column align-items-center position-relative">
                         <i class="fa-solid fa-computer fa-2x" style="color:#96df77; margin-bottom:8px;"></i>
-                        <button type="button" class="btn btn-outline-success" @click="toggleComputersDropdown">
+
+                        <button ref="computersBtn" type="button" class="btn btn-outline-success"
+                            @click="toggleComputersDropdown">
                             <b>Компьютеры</b>
                         </button>
 
-                        <div v-if="openComputers" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+                        <div v-if="openComputers" ref="computersMenu"
+                            class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
                             style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;">
                             <router-link to="/computers"
                                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
