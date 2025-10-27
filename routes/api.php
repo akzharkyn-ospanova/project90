@@ -58,9 +58,9 @@ Route::resource('conditioner-solutions', ConditionerSolutionController::class)
 
 // --- PHONES ---
 Route::apiResources([
+    'phones/problems' => PhoneProblemController::class,
+    'phones/solutions' => PhoneSolutionController::class,
     'phones' => PhoneController::class,
-    'problems' => PhoneProblemController::class,
-    'solutions' => PhoneSolutionController::class,
 ]);
 
 Route::post('/phones/activate', [PhoneController::class, 'activate']);
