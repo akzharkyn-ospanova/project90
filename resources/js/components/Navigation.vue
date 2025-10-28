@@ -48,7 +48,7 @@
                 Система заявок
               </router-link>
 
-              <router-link to="/computer/problems"
+              <router-link to="/computers/problems"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @mouseover="event.target.style.background = '#fef3c7'"
                 @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
@@ -56,7 +56,7 @@
                 Справочник поломок
               </router-link>
 
-              <router-link to="/computer/solutions"
+              <router-link to="/computers/solutions"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @mouseover="event.target.style.background = '#dcfce7'"
                 @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
@@ -76,10 +76,10 @@
               <router-link to="/phones" class="dropdown-item" @click="closeDropdown">
                 <i class="fa-solid fa-list-ol" style="color:#6a6a5c;"></i> Система заявок
               </router-link>
-              <router-link to="/problems" class="dropdown-item" @click="closeDropdown">
+              <router-link to="/phones/problems" class="dropdown-item" @click="closeDropdown">
                 <i class="fa-solid fa-wrench" style="color:#6a6a5c;"></i> Справочник поломок
               </router-link>
-              <router-link to="/solutions" class="dropdown-item" @click="closeDropdown">
+              <router-link to="/phones/solutions" class="dropdown-item" @click="closeDropdown">
                 <i class="fa-solid fa-check" style="color:#6a6a5c;"></i> Справочник решений
               </router-link>
             </div>
