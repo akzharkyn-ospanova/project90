@@ -33,33 +33,29 @@
           <!-- COMPUTERS -->
           <li class="nav-item d-flex flex-column align-items-center position-relative">
             <i class="fa-solid fa-computer fa-2x" style="color:#96df77; margin-bottom:8px;"></i>
-            <button ref="computersBtn" type="button" class="btn btn-outline-success" @click="toggleComputersDropdown">
+            <button type="button" class="btn btn-outline-success" @click="toggleComputersDropdown">
               <b>Компьютеры</b>
             </button>
 
-            <div v-if="openComputers" ref="computersMenu"
-              class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+            <div v-if="openComputers" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
               style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;">
               <router-link to="/computers"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
-                style="transition:all .2s; color:#1e293b;" @mouseover="event.target.style.background = '#e0f2fe'"
-                @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
+                style="transition:all .2s; color:#1e293b;" @click="closeComputersDropdown">
                 <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i>
                 Система заявок
               </router-link>
 
               <router-link to="/computers/problems"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
-                style="transition:all .2s; color:#1e293b;" @mouseover="event.target.style.background = '#fef3c7'"
-                @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
+                style="transition:all .2s; color:#1e293b;" @click="closeComputersDropdown">
                 <i class="fa-solid fa-screwdriver-wrench" style="color:#d97706;"></i>
                 Справочник поломок
               </router-link>
 
               <router-link to="/computers/solutions"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
-                style="transition:all .2s; color:#1e293b;" @mouseover="event.target.style.background = '#dcfce7'"
-                @mouseleave="event.target.style.background = 'transparent'" @click="closeComputersDropdown">
+                style="transition:all .2s; color:#1e293b;" @click="closeComputersDropdown">
                 <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i>
                 Справочник решений
               </router-link>
@@ -152,5 +148,6 @@ export default {
     toggleComputersDropdown() { this.openComputers = !this.openComputers; },
     closeComputersDropdown() { this.openComputers = false; },
   },
+
 };
 </script>

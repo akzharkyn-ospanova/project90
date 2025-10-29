@@ -37,8 +37,8 @@ export const routes = [
     { path: "/conditioners/problems", component: ConditionerProblemComponent },
     { path: "/conditioners/solutions", component: ConditionerSolutionComponent },
 
-    //  TABLES
-    { path: "/tables", component: TableComponent },
+    //  TABLETS
+    { path: "/tablets", component: TabletComponent },
 
 
 ];
