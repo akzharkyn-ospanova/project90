@@ -13,34 +13,41 @@ class ComputerRequest extends FormRequest
 
     public function rules(): array
     {
-        // Regex: ровно нужная длина и минимум одна буква
-        $systemIdRule     = ['required', 'string', 'size:8',  'regex:/^(?=.*[A-Za-z])[A-Za-z0-9]{8}$/'];
-        $serialNumberRule = ['required', 'string', 'size:10', 'regex:/^(?=.*[A-Za-z])[A-Za-z0-9]{10}$/'];
+        // RCL00001 → ровно 8 (RCL + 5 цифр)
+        $sys = ['string', 'size:8', 'regex:/^[RCL]{3}[0-9]{5}$/u'];
+        // S123456789 → ровно 10 (S + 9 цифр)
+        $sn  = ['string', 'size:10', 'regex:/^S[0-9]{9}$/u'];
 
-        if ($this->isMethod('post')) { // store
+        if ($this->isMethod('post')) {
             return [
-                'system_id'     => $systemIdRule,
-                'address'       => ['required', 'string', 'max:255'],
-                'serial_number' => $serialNumberRule,
+                'system_id'     => array_merge(['required'], $sys),
+                'address'       => ['required', 'string', 'min:5', 'max:255'],
+                'serial_number' => array_merge(['required'], $sn),
             ];
         }
 
-        if ($this->isMethod('put') || $this->isMethod('patch')) { // update
-            return [
-                'system_id'     => ['sometimes', 'string', 'size:8',  'regex:/^(?=.*[A-Za-z])[A-Za-z0-9]{8}$/'],
-                'address'       => ['sometimes', 'string', 'max:255'],
-                'serial_number' => ['sometimes', 'string', 'size:10', 'regex:/^(?=.*[A-Za-z])[A-Za-z0-9]{10}$/'],
-            ];
-        }
-
-        return [];
+        // PATCH/PUT — частичное обновление
+        return [
+            'system_id'     => array_merge(['sometimes'], $sys),
+            'address'       => ['sometimes', 'string', 'min:5', 'max:255'],
+            'serial_number' => array_merge(['sometimes'], $sn),
+        ];
     }
 
     public function messages(): array
     {
         return [
-            'system_id.regex'     => 'System ID должен содержать буквы и цифры (ровно 8 симв.).',
-            'serial_number.regex' => 'Serial Number должен содержать буквы и цифры (ровно 10 симв.).',
+            'system_id.required'     => 'Заполните поле "Системный номер".',
+            'system_id.size'         => 'Длина системного номера строго 8 символов.',
+            'system_id.regex'        => 'Формат: RCL + 5 цифр (например, RCL00001).',
+
+            'address.required'       => 'Заполните поле "Адрес".',
+            'address.min'            => 'Адрес должен содержать не менее 5 символов.',
+            'address.max'            => 'Адрес должен содержать не более 255 символов.',
+
+            'serial_number.required' => 'Заполните поле "Серийный номер".',
+            'serial_number.size'     => 'Длина серийного номера строго 10 символов.',
+            'serial_number.regex'    => 'Формат: S + 9 цифр (например, S123456789).',
         ];
     }
 }

@@ -12,6 +12,8 @@ use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\PhoneProblemController;
 use App\Http\Controllers\PhoneSolutionController;
 use App\Http\Controllers\ComputerController;
+use App\Http\Controllers\ComputerProblemController;
+use App\Http\Controllers\ComputerSolutionController;
 
 use App\Http\Controllers\ConditionerProblemController;
 use App\Http\Controllers\ConditionerSolutionController;
@@ -64,12 +66,17 @@ Route::apiResources([
 Route::post('/phones/activate', [PhoneController::class, 'activate']);
 Route::post('/phones/deactivate', [PhoneController::class, 'deactivate']);
 
-
 // --- COMPUTERS
 Route::apiResource('computers', ComputerController::class)
     ->only(['index', 'store', 'update']);
 
-Route::patch(
-    'computers/{computer}/toggle',
-    [ComputerController::class, 'deactivate']
-)->name('computers.toggle');
+Route::patch('computers/{computer}/toggle', [ComputerController::class, 'deactivate'])
+    ->name('computers.toggle');
+
+// problems
+Route::resource('computer-problems', ComputerProblemController::class)
+    ->only(['index', 'store', 'update']);
+
+// solutions
+Route::resource('computer-solutions', ComputerSolutionController::class)
+    ->only(['index', 'store', 'update']);
