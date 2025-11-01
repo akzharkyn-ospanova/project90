@@ -157,7 +157,7 @@ export default {
 
   mounted() {
     let vue = this;
-    axios.get("/api/problems")
+    axios.get("/api/phones/problems")
       .then(function (response) {
         console.log(response, 'Ответ на запрос, массив поломок');
         vue.problems = response.data.problems;
@@ -183,7 +183,7 @@ export default {
     save: function (modal) {
       let vue = this;
       if (modal === 'create') {
-        axios.post("/api/problems", this.newProblem)
+        axios.post("/api/phones/problems", this.newProblem)
           .then(function (response) {
             vue.problems = response.data.problems;
             vue.showModal(modal);
@@ -202,7 +202,7 @@ export default {
           });
       }
       else if (modal == 'update') {
-        axios.patch("/api/problems/" + this.currentProblem.id, this.currentProblem)
+        axios.patch("/api/phones/problems/" + this.currentProblem.id, this.currentProblem)
           .then(function (response) {
             vue.problems = response.data.problems;
             vue.showModal(modal);

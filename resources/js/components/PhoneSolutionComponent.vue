@@ -156,7 +156,7 @@ export default {
 
   mounted() {
     let vue = this;
-    axios.get("/api/solutions")
+    axios.get("/api/phones/solutions")
       .then(function (response) {
         vue.solutions = response.data.solutions;
       })
@@ -164,7 +164,7 @@ export default {
         console.log('Ошибка запроса данных решений', error);
       });
 
-    axios.get("/api/problems")
+    axios.get("/api/phones/problems")
       .then(function (response) {
         vue.problems = response.data.problems;
       })
@@ -189,7 +189,7 @@ export default {
     save: function (modal) {
       let vue = this;
       if (modal === 'create') {
-        axios.post("/api/solutions", this.newSolution)
+        axios.post("/api/phones/solutions", this.newSolution)
           .then(function (response) {
             vue.solutions = response.data.solutions;
             vue.showModal(modal);
@@ -208,7 +208,7 @@ export default {
           });
       }
       else if (modal === 'update') {
-        axios.patch("/api/solutions/" + this.currentSolution.id, this.currentSolution)
+        axios.patch("/api/phones/solutions/" + this.currentSolution.id, this.currentSolution)
           .then(function (response) {
             vue.solutions = response.data.solutions;
             vue.showModal(modal);
