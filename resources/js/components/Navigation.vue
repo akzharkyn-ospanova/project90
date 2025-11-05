@@ -130,6 +130,14 @@
                                 ></i>
                                 Справочник решений
                             </router-link>
+                            <router-link
+                                to="/computers/requests"
+                                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                                @click="closeComputersDropdown"
+                            >
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                Заявки
+                            </router-link>
                         </div>
                     </li>
 

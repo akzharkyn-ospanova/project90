@@ -14,11 +14,13 @@ use App\Http\Controllers\ComputerController;
 
 use App\Http\Controllers\ComputerProblemController;
 use App\Http\Controllers\ComputerSolutionController;
+use App\Http\Controllers\ComputerRequestController;
 
 use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\ConditionerProblemController;
 use App\Http\Controllers\ConditionerSolutionController;
 use App\Http\Controllers\ConditionerRequestController;
+
 
 
 
@@ -87,3 +89,8 @@ Route::resource('computer-problems', ComputerProblemController::class)
 // solutions
 Route::resource('computer-solutions', ComputerSolutionController::class)
     ->only(['index', 'store', 'update']);
+Route::get('/computer-requests', [ComputerRequestController::class, 'index']);
+Route::post('/computer-requests', [ComputerRequestController::class, 'store']);
+Route::patch('/computer-requests/{computerRequest}/take', [ComputerRequestController::class, 'take']);
+Route::patch('/computer-requests/{computerRequest}/close', [ComputerRequestController::class, 'close']);
+Route::patch('/computer-requests/{computerRequest}/cancel', [ComputerRequestController::class, 'cancel']);
