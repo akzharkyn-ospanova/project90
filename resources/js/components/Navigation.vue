@@ -238,6 +238,13 @@
                             >
                                 Решения
                             </router-link>
+                            <router-link
+                                to="/conditioners/request"
+                                class="dropdown-item"
+                                @click="closeDropdownConditioners"
+                            >
+                                Заявки
+                            </router-link>
                         </div>
                     </li>
 

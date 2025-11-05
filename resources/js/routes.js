@@ -4,6 +4,7 @@ import ComputerSolutionComponent from "./components/ComputerSolutionComponent.vu
 
 import ConditionerComponent from "./components/ConditionerComponent.vue";
 import ConditionerProblemComponent from "./components/ConditionerProblemComponent.vue";
+import ConditionerRequestComponent from "./components/ConditionerRequestComponent.vue";
 import ConditionerSolutionComponent from "./components/ConditionerSolutionComponent.vue";
 
 import PhoneComponent from "./components/PhoneComponent.vue";
@@ -35,10 +36,8 @@ export const routes = [
     // CONDITIONERS
     { path: "/conditioners", component: ConditionerComponent },
     { path: "/conditioners/problems", component: ConditionerProblemComponent },
-    {
-        path: "/conditioners/solutions",
-        component: ConditionerSolutionComponent,
-    },
+    { path: "/conditioners/solutions", component: ConditionerSolutionComponent },
+    { path: "/conditioners/request", component: ConditionerRequestComponent },
 
     //  TABLETS
     { path: "/tablets", component: TabletComponent },

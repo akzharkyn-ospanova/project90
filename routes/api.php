@@ -18,6 +18,9 @@ use App\Http\Controllers\ComputerSolutionController;
 use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\ConditionerProblemController;
 use App\Http\Controllers\ConditionerSolutionController;
+use App\Http\Controllers\ConditionerRequestController;
+
+
 
 
 /*
@@ -54,6 +57,10 @@ Route::resource('conditioner-problems', ConditionerProblemController::class)
 
 Route::resource('conditioner-solutions', ConditionerSolutionController::class)
     ->only(['index', 'store', 'update']);
+  
+Route::resource('conditioner-requests', ConditionerRequestController::class)
+    ->only(['index', 'store', 'update']);
+
 
 
 // --- PHONES ---
