@@ -23,7 +23,9 @@ class ConditionerRequestController extends Controller
             'conditioner_id' => $validated['conditioner_id'],
             'problem_id' => $validated['problem_id'],
             'solution_id' => $validated['solution_id'] ?? null,
-            'status' => $validated['status'] ?? 0,   
+            'status' => $validated['status'] ?? 0, 
+                'expires_at' => now()->addHours(2), 
+  
         ]);
 
         return $this->getResponse();

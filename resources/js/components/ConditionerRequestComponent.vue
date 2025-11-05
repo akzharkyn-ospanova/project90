@@ -24,42 +24,41 @@
                     <td>{{ request.conditioner?.serial_number ?? "—" }}</td>
                     <td>{{ request.conditioner_problem?.title ?? "—" }}</td>
                     <td>
-                        <button
-                            class="btn btn-sm"
-                            :style="statusButtonStyle(request.status)"
-                            @click="toggleStatus(request)"
-                            :title="statusButtonTitle(request.status)"
-                        >
+                        <span :style="statusButtonStyle(request.status)">
                             {{ statusName(request.status) }}
-                        </button>
+                        </span>
                     </td>
                     <td>{{ request.created_at }}</td>
                     <td>{{ request.updated_at }}</td>
                     <td class="d-flex gap-1">
-                        <button
-                            class="btn btn-sm btn-success"
-                            @click="showModal('close', request)"
-                            :disabled="
-                                request.status === 2 ||
-                                request.status === 3 ||
-                                request.status === 4
-                            "
-                            title="Закрыть заявку"
+                        <template
+                            v-if="request.status === 0 || request.status === 1"
                         >
-                            <i class="fa-solid fa-check"></i>
-                        </button>
-                        <button
-                            class="btn btn-sm btn-danger"
-                            @click="showModal('cancel', request)"
-                            :disabled="
-                                request.status === 2 ||
-                                request.status === 3 ||
-                                request.status === 4
-                            "
-                            title="Отмена заявки"
-                        >
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
+                            <button
+                                class="btn btn-sm"
+                                :style="actionButtonStyle(request.status)"
+                                @click="handleAction(request)"
+                                :title="actionButtonTitle(request.status)"
+                            >
+                                <i
+                                    :class="actionButtonIcon(request.status)"
+                                ></i>
+                            </button>
+
+                            <button
+                                class="btn btn-sm btn-danger"
+                                @click="showModal('cancel', request)"
+                                title="Отмена заявки"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </template>
+
+                        <template v-else>
+                            <span class="text-muted">
+                                {{ closedOrCancelledText(request.status) }}
+                            </span>
+                        </template>
                     </td>
                 </tr>
             </tbody>
@@ -265,7 +264,7 @@ export default {
                     request.status = newStatus;
                     this.closeModal("close");
                 })
-                .catch((err) => console.error(err));
+                .catch((error) => console.error(error));
         },
 
         cancelRequest() {
@@ -277,13 +276,33 @@ export default {
                     this.currentRequest.status = 3;
                     this.closeModal("cancel");
                 })
-                .catch((err) => console.error(err));
+                .catch((error) => console.error(error));
         },
 
-        toggleStatus(request) {
-            if (request.status === 4) return;
-            const nextStatus = (request.status + 1) % 4;
-            this.submitStatus(request, nextStatus);
+        handleAction(request) {
+            if (request.status === 0) {
+                this.submitStatus(request, 1);
+            } else if (request.status === 1) {
+                this.showModal("close", request);
+            }
+        },
+
+        actionButtonStyle(status) {
+            if (status === 0)
+                return { backgroundColor: "yellow", color: "black" };
+            if (status === 1)
+                return { backgroundColor: "lightblue", color: "black" };
+            return {};
+        },
+        actionButtonTitle(status) {
+            if (status === 0) return "Взять в работу";
+            if (status === 1) return "Закрыть заявку";
+            return "";
+        },
+        actionButtonIcon(status) {
+            if (status === 0) return "fa-solid fa-check ";
+            if (status === 1) return "fa-solid fa-check";
+            return "";
         },
 
         statusButtonStyle(status) {
@@ -300,10 +319,6 @@ export default {
                     return { backgroundColor: "grey", color: "white" };
             }
         },
-
-        statusButtonTitle(status) {
-            return `Статус: ${this.statusName(status)}`;
-        },
         statusName(status) {
             switch (status) {
                 case 0:
@@ -316,6 +331,18 @@ export default {
                     return "CANCEL";
                 case 4:
                     return "EXPIRED";
+            }
+        },
+        closedOrCancelledText(status) {
+            switch (status) {
+                case 2:
+                    return "Заявка закрыта";
+                case 3:
+                    return "Заявка отменена";
+                case 4:
+                    return "Заявка просрочена";
+                default:
+                    return "";
             }
         },
     },

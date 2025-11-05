@@ -36,9 +36,13 @@ class CheckExpiredRequests extends Command
 
         foreach ($expired as $request) {
         $request->update(['status' => 4]);
+
+        
         $newRequest = $request->replicate();
         $newRequest->status = 0;
         $newRequest->expires_at = now()->addHours(2);
+        $newRequest->created_at = now();
+        $newRequest->updated_at = now();
         $newRequest->save();
 }
 

@@ -19,7 +19,7 @@ return new class extends Migration
         $table->tinyInteger('status')->default(0)
                 ->comment('0 - OPEN, 1 - IN_WORK, 2 - CLOSE, 3 - CANCEL');
         $table->timestamps();
-        $table->timestamp('expires_at')->nullable();
+        $table->timestamp('expires_at');
     });
     }
 

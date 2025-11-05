@@ -9,7 +9,7 @@ class ConditionerRequest extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['status', 'problem_id', 'solution_id','conditioner_id'];
+    protected $fillable = ['status', 'problem_id', 'solution_id','conditioner_id', 'expires_at'];
 
 
     protected $casts = [
