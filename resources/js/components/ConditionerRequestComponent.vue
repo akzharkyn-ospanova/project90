@@ -31,26 +31,50 @@
                     <td>{{ request.created_at }}</td>
                     <td>{{ request.updated_at }}</td>
                     <td class="d-flex gap-1">
-                        <template
-                            v-if="request.status === 0 || request.status === 1"
-                        >
+                        <template v-if="request.status === 0">
                             <button
-                                class="btn btn-sm"
+                                class="btn btn-sm d-flex align-items-center gap-1"
                                 :style="actionButtonStyle(request.status)"
                                 @click="handleAction(request)"
-                                :title="actionButtonTitle(request.status)"
                             >
                                 <i
                                     :class="actionButtonIcon(request.status)"
                                 ></i>
+                                <span>{{
+                                    actionButtonTitle(request.status)
+                                }}</span>
+                            </button>
+
+                            <button
+                                v-if="request.status === 0"
+                                class="btn btn-sm btn-danger"
+                                @click="showModal('cancel', request)"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                                <span>Отменить заявку</span>
+                            </button>
+                        </template>
+
+                        <template v-else-if="request.status === 1">
+                            <button
+                                class="btn btn-sm d-flex align-items-center gap-1"
+                                :style="actionButtonStyle(request.status)"
+                                @click="showModal('close', request)"
+                            >
+                                <i
+                                    :class="actionButtonIcon(request.status)"
+                                ></i>
+                                <span>{{
+                                    actionButtonTitle(request.status)
+                                }}</span>
                             </button>
 
                             <button
                                 class="btn btn-sm btn-danger"
                                 @click="showModal('cancel', request)"
-                                title="Отмена заявки"
                             >
                                 <i class="fa-solid fa-xmark"></i>
+                                <span>Отменить заявку</span>
                             </button>
                         </template>
 
@@ -75,6 +99,7 @@
                         class="form-control"
                         v-model="newConditionerRequest.conditioner_id"
                     >
+                        <option disabled value="">Выберите кондиционер</option>
                         <option
                             v-for="conditioner in conditioners"
                             :key="conditioner.id"
@@ -83,6 +108,9 @@
                             {{ conditioner.serial_number }}
                         </option>
                     </select>
+                    <small v-if="errors.conditioner_id" class="text-danger">
+                        {{ errors.conditioner_id }}
+                    </small>
                 </div>
                 <div class="form-group mb-2">
                     <label>Проблема</label>
@@ -90,6 +118,7 @@
                         class="form-control"
                         v-model="newConditionerRequest.problem_id"
                     >
+                        <option disabled value="">Выберите проблему</option>
                         <option
                             v-for="problem in conditionerProblems"
                             :key="problem.id"
@@ -98,6 +127,9 @@
                             {{ problem.title }}
                         </option>
                     </select>
+                    <small v-if="errors.problem_id" class="text-danger">{{
+                        errors.problem_id
+                    }}</small>
                 </div>
             </MDBModalBody>
             <MDBModalFooter>
@@ -115,19 +147,37 @@
                 <MDBModalTitle>Закрыть заявку</MDBModalTitle>
             </MDBModalHeader>
             <MDBModalBody>
-                <p>
-                    Вы уверены, что хотите закрыть заявку #{{
-                        currentRequest?.id
-                    }}?
-                </p>
+                <div class="mb-3">
+                    <label>Выберите решение</label>
+                    <select
+                        class="form-control"
+                        v-model="currentRequest.solution_id"
+                    >
+                        <option disabled value="">Выберите решение</option>
+                        <option
+                            v-for="solution in conditionerSolutions"
+                            :key="solution.id"
+                            :value="solution.id"
+                        >
+                            {{ solution.title }}
+                        </option>
+                    </select>
+                    <small v-if="errors.solution_id" class="text-danger">{{
+                        errors.solution_id
+                    }}</small>
+                </div>
             </MDBModalBody>
             <MDBModalFooter>
                 <MDBBtn color="secondary" @click="closeModal('close')"
                     >Отмена</MDBBtn
                 >
-                <MDBBtn color="success" @click="submitStatus(currentRequest, 2)"
-                    >Закрыть</MDBBtn
+                <MDBBtn
+                    color="success"
+                    :disabled="!currentRequest.solution_id"
+                    @click="submitStatus(currentRequest, 2)"
                 >
+                    Закрыть
+                </MDBBtn>
             </MDBModalFooter>
         </MDBModal>
 
@@ -144,9 +194,9 @@
             </MDBModalBody>
             <MDBModalFooter>
                 <MDBBtn color="secondary" @click="closeModal('cancel')"
-                    >Закрыть</MDBBtn
+                    >Нет</MDBBtn
                 >
-                <MDBBtn color="danger" @click="cancelRequest">Отменить</MDBBtn>
+                <MDBBtn color="danger" @click="cancelRequest">Да</MDBBtn>
             </MDBModalFooter>
         </MDBModal>
     </div>
@@ -177,6 +227,7 @@ export default {
             conditionerRequests: [],
             conditioners: [],
             conditionerProblems: [],
+            conditionerSolutions: [],
             createModal: false,
             closeModalFlag: false,
             cancelModal: false,
@@ -186,12 +237,14 @@ export default {
                 status: 0,
             },
             currentRequest: null,
+            errors: {},
         };
     },
     mounted() {
         this.loadConditionerRequests();
         this.loadConditioners();
         this.loadConditionerProblems();
+        this.loadConditionerSolutions();
     },
     methods: {
         loadConditionerRequests() {
@@ -223,16 +276,21 @@ export default {
                 )
                 .catch((error) => console.error(error));
         },
+        loadConditionerSolutions() {
+            axios
+                .get("/api/conditioner-solutions")
+                .then(
+                    (response) =>
+                        (this.conditionerSolutions = response.data.solutions)
+                )
+                .catch((error) => console.error(error));
+        },
 
         showModal(type, request = null) {
+            this.currentRequest = request;
             if (type === "create") this.createModal = true;
-            else if (type === "close") {
-                this.currentRequest = request;
-                this.closeModalFlag = true;
-            } else if (type === "cancel") {
-                this.currentRequest = request;
-                this.cancelModal = true;
-            }
+            else if (type === "close") this.closeModalFlag = true;
+            else if (type === "cancel") this.cancelModal = true;
         },
         closeModal(type) {
             if (type === "create") this.createModal = false;
@@ -240,11 +298,27 @@ export default {
             else if (type === "cancel") this.cancelModal = false;
         },
 
-        save(type) {
+        save(modal) {
+            this.errors = {};
+
+            let data = this.newConditionerRequest;
+
+            if (!data.conditioner_id)
+                this.errors.conditioner_id =
+                    "Необходимо выбрать нужный кондиционер";
+            if (!data.problem_id)
+                this.errors.problem_id =
+                    "Необходимо выбрать возникшую проблему";
+
+            if (this.errors.conditioner_id || this.errors.problem_id) {
+                return;
+            }
+
             axios
-                .post("/api/conditioner-requests", this.newConditionerRequest)
-                .then(() => {
-                    this.loadConditionerRequests();
+                .post("/api/conditioner-requests", data)
+                .then((response) => {
+                    this.conditionerRequests =
+                        response.data.conditioner_requests;
                     this.closeModal("create");
                     this.newConditionerRequest = {
                         conditioner_id: null,
@@ -254,15 +328,21 @@ export default {
                 })
                 .catch((error) => console.error(error));
         },
-
         submitStatus(request, newStatus) {
+            this.errors = {};
+            if (!request.solution_id) {
+                this.errors.solution_id = "Необходимо выбрать решение";
+                return;
+            }
             axios
                 .put(`/api/conditioner-requests/${request.id}`, {
                     status: newStatus,
+                    solution_id: request.solution_id,
                 })
                 .then(() => {
                     request.status = newStatus;
                     this.closeModal("close");
+                    request.solution_id = null;
                 })
                 .catch((error) => console.error(error));
         },
@@ -276,14 +356,19 @@ export default {
                     this.currentRequest.status = 3;
                     this.closeModal("cancel");
                 })
-                .catch((error) => console.error(error));
+                .catch((err) => console.error(err));
         },
 
         handleAction(request) {
             if (request.status === 0) {
-                this.submitStatus(request, 1);
-            } else if (request.status === 1) {
-                this.showModal("close", request);
+                axios
+                    .put(`/api/conditioner-requests/${request.id}`, {
+                        status: 1,
+                    })
+                    .then(() => {
+                        request.status = 1;
+                    })
+                    .catch((error) => console.error(error));
             }
         },
 
@@ -291,7 +376,7 @@ export default {
             if (status === 0)
                 return { backgroundColor: "yellow", color: "black" };
             if (status === 1)
-                return { backgroundColor: "lightblue", color: "black" };
+                return { backgroundColor: "green", color: "white" };
             return {};
         },
         actionButtonTitle(status) {
@@ -310,7 +395,7 @@ export default {
                 case 0:
                     return { backgroundColor: "yellow", color: "black" };
                 case 1:
-                    return { backgroundColor: "lightblue", color: "black" };
+                    return { backgroundColor: "blue", color: "white" };
                 case 2:
                     return { backgroundColor: "green", color: "white" };
                 case 3:
@@ -322,15 +407,15 @@ export default {
         statusName(status) {
             switch (status) {
                 case 0:
-                    return "OPEN";
+                    return "ОТКРЫТА";
                 case 1:
-                    return "IN WORK";
+                    return "В РАБОТЕ";
                 case 2:
-                    return "CLOSE";
+                    return "ЗАКРЫТА";
                 case 3:
-                    return "CANCEL";
+                    return "ОТМЕНЕНА";
                 case 4:
-                    return "EXPIRED";
+                    return "ПРОСРОЧЕНА";
             }
         },
         closedOrCancelledText(status) {
