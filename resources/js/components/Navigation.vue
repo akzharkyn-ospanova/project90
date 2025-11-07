@@ -247,7 +247,7 @@
                                 Решения
                             </router-link>
                             <router-link
-                                to="/conditioners/request"
+                                to="/conditioners/requests"
                                 class="dropdown-item"
                                 @click="closeDropdownConditioners"
                             >
