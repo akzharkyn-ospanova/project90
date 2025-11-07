@@ -63,6 +63,13 @@
                             >
                                 Решения проблем
                             </router-link>
+                                                        <router-link
+                                to="/printers/requests"
+                                class="dropdown-item"
+                                @click="closeDropdownPrinters"
+                            >
+                                Заявки
+                            </router-link>
                         </div>
                     </li>
 

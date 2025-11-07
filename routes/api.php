@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PrinterController;
 use App\Http\Controllers\PrinterProblemsController;
 use App\Http\Controllers\PrinterSolutionsController;
+use App\Http\Controllers\PrinterRequestController;
 
 use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\PhoneProblemController;
@@ -33,7 +34,7 @@ use App\Http\Controllers\ConditionerRequestController;
 */
 
 // --- PRINTERS ---
-Route::get('/all', [PrinterController::class, 'index']);
+Route::get('/printers', [PrinterController::class, 'index']);
 Route::post('/create', [PrinterController::class, 'create']);
 Route::patch('/edit', [PrinterController::class, 'edit']);
 
@@ -44,6 +45,12 @@ Route::put('/printers/problems/{id}', [PrinterProblemsController::class, 'update
 Route::get('/printers/solutions', [PrinterSolutionsController::class, 'index']);
 Route::post('/printers/solutions', [PrinterSolutionsController::class, 'store']);
 Route::put('/printers/solutions/{id}', [PrinterSolutionsController::class, 'update']);
+
+Route::get('/printer-requests', [PrinterRequestController::class, 'index']);
+Route::post('/printer-requests', [PrinterRequestController::class, 'store']);
+Route::patch('/printer-requests/{id}/take', [PrinterRequestController::class, 'takeInWork']);
+Route::patch('/printer-requests/{printerRequest}/close', [PrinterRequestController::class, 'close']);
+Route::patch('/printer-requests/{printerRequest}/cancel', [PrinterRequestController::class, 'cancel']);
 
 // --- CONDITIONERS ---
 Route::resource('conditioners', ConditionerController::class)->only([

@@ -9,7 +9,12 @@ class PrinterSolutionsController extends Controller
 {
     public function index()
     {
-        return PrinterSolutions::with('problem')->get();
+        $solutions = PrinterSolutions::with('problem')->get();
+
+        return response()->json([
+            'status' => true,
+            'solutions' => $solutions
+        ]);
     }
 
     public function store(PrinterSolutionsRequest $request)
