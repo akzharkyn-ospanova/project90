@@ -3,41 +3,16 @@
         <div class="container-fluid">
             <i class="fa-solid fa-ellipsis-vertical fa-3x"></i>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText"
-        aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="navbarText">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-3">
-          <!-- PRINTERS -->
-          <li class="nav-item d-flex flex-column align-items-center position-relative">
-            <i class="fa-solid fa-print fa-2x" style="color:#2c8ae8"></i>
-            <button type="button" class="btn btn-outline-info mt-2" @click="openDropdownPrinters">
-              <b>Принтеры</b>
-            </button>
-            <div v-if="openPrinters" class="dropdown-menu show"
-              style="position:absolute; top:100%; left:0; z-index:1000;">
-              <router-link to="/printers" class="dropdown-item" @click="closeDropdownPrinters">
-                Список принтеров
-              </router-link>
-              <router-link to="/printers/problems" class="dropdown-item" @click="closeDropdownPrinters">
-                Проблемы принтеров
-              </router-link>
-              <router-link to="/printers/solutions" class="dropdown-item" @click="closeDropdownPrinters">
-                Решения проблем
-              </router-link>
-              <router-link to="/printers/requests" class="dropdown-item" @click="closeDropdownPrinters">
-                Заявки
-              </router-link>
-            </div>
-          </li>
-
-          <!-- COMPUTERS -->
-          <li class="nav-item d-flex flex-column align-items-center position-relative">
-            <i class="fa-solid fa-computer fa-2x" style="color:#96df77; margin-bottom:8px;"></i>
-            <button type="button" class="btn btn-outline-success" @click="toggleComputersDropdown">
-              <b>Компьютеры</b>
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarText"
+                aria-controls="navbarText"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+            >
+                <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarText">
@@ -87,6 +62,13 @@
                                 @click="closeDropdownPrinters"
                             >
                                 Решения проблем
+                            </router-link>
+                                                        <router-link
+                                to="/printers/requests"
+                                class="dropdown-item"
+                                @click="closeDropdownPrinters"
+                            >
+                                Заявки
                             </router-link>
                         </div>
                     </li>
