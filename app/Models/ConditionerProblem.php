@@ -19,4 +19,10 @@ class ConditionerProblem extends Model
     {
         return $this->hasMany(ConditionerSolution::class, 'problem_id');
     }
+
+
+    public function requests()
+    {
+        return $this->hasMany(ConditionerRequest::class, 'problem_id');
+    }    
 }

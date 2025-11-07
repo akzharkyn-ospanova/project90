@@ -43,7 +43,7 @@ class ConditionerSolutionController extends Controller
     }
 
     private function getResponse(): JsonResponse
-{
+    {
     $solutions = ConditionerSolution::with('conditionerProblem')
     
         ->get();
@@ -52,8 +52,5 @@ class ConditionerSolutionController extends Controller
         'status' => true,
         'solutions' => $solutions,
     ]);
-}
-
-
-
+    }
 }
