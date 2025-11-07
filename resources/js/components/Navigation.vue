@@ -27,6 +27,9 @@
               <router-link to="/printers/solutions" class="dropdown-item" @click="closeDropdownPrinters">
                 Решения проблем
               </router-link>
+              <router-link to="/printers/requests" class="dropdown-item" @click="closeDropdownPrinters">
+                Заявки
+              </router-link>
             </div>
           </li>
 

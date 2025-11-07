@@ -16,12 +16,14 @@ import PrinterProblems from "./components/PrinterProblems.vue";
 import PrinterSolutions from "./components/PrinterSolutions.vue";
 
 import TabletComponent from "./components/TabletComponent.vue";
+import PrinterRequestComponent from "./components/PrinterRequestComponent.vue";
 
 export const routes = [
     //  PRINTERS
     { path: "/printers", component: PrinterComponent },
     { path: "/printers/problems", component: PrinterProblems },
     { path: "/printers/solutions", component: PrinterSolutions },
+    { path: "/printers/requests", component: PrinterRequestComponent },
 
     // COMPUTERS
     { path: "/computers", component: ComputerComponent },
