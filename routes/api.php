@@ -8,7 +8,6 @@ use App\Http\Controllers\PrinterProblemsController;
 use App\Http\Controllers\PrinterSolutionsController;
 use App\Http\Controllers\PrinterRequestController;
 
-use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\PhoneProblemController;
 use App\Http\Controllers\PhoneSolutionController;
@@ -18,8 +17,11 @@ use App\Http\Controllers\ComputerProblemController;
 use App\Http\Controllers\ComputerSolutionController;
 use App\Http\Controllers\ComputerRequestController;
 
+use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\ConditionerProblemController;
 use App\Http\Controllers\ConditionerSolutionController;
+use App\Http\Controllers\ConditionerRequestController;
+
 
 
 
@@ -64,6 +66,10 @@ Route::resource('conditioner-problems', ConditionerProblemController::class)
 
 Route::resource('conditioner-solutions', ConditionerSolutionController::class)
     ->only(['index', 'store', 'update']);
+  
+Route::resource('conditioner-requests', ConditionerRequestController::class)
+    ->only(['index', 'store', 'update']);
+
 
 
 // --- PHONES ---

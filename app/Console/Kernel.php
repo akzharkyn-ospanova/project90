@@ -9,7 +9,16 @@ class Kernel extends ConsoleKernel
 {
     protected function schedule(Schedule $schedule)
     {
-        $schedule->command('requests:update-overdue')->everyMinute();
+
+    $schedule->command('app:check-expired-requests')->everyMinute(); // для кондиционеров
+
+    $schedule->command('requests:expire')->everyMinute(); //Кернел для компьютера
+        $schedule->call(function () {
+            $now = Carbon::now();
+            // Берём все открытые, у которых дедлайн прошёл
+            $items = ComputerRequest::where('status', 0)
+                ->where('expires_at', '<=', $now)
+                ->get();
 
     }
 

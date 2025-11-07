@@ -16,8 +16,16 @@ class ConditionerSolution extends Model
         'created_at' => 'datetime:Y-m-d H:i:s',
         'updated_at' => 'datetime:Y-m-d H:i:s'
     ];
+   
+   
     public function conditionerProblem()
     {
         return $this->belongsTo(ConditionerProblem::class, 'problem_id');
+    }
+
+   
+    public function requests()
+    {
+        return $this->hasMany(ConditionerRequest::class, 'solution_id');
     }
 }

@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Http\Controllers;
-
 use App\Http\Requests\ConditionerProblemRequest;
 use App\Models\ConditionerProblem;
 use Illuminate\Http\JsonResponse;
