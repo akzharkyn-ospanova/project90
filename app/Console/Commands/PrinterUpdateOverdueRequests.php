@@ -11,7 +11,7 @@ class PrinterUpdateOverdueRequests extends Command
      *
      * @var string
      */
-    protected $signature = 'requests:update-overdue';
+    protected $signature = 'app:check-expired-requests';
     protected $description = 'Обновляет статус просроченных заявок';
 
     public function handle()
