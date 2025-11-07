@@ -2,13 +2,18 @@
 
 namespace App\Console;
 
+use App\Models\ComputerRequest;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Carbon;
 
 class Kernel extends ConsoleKernel
 {
-    protected function schedule(Schedule $schedule)
+
+    protected function schedule(Schedule $schedule): void
     {
+
+    $schedule->command('requests:update-overdue')->everyMinute(); //принтер
 
     $schedule->command('app:check-expired-requests')->everyMinute(); // для кондиционеров
 
@@ -20,6 +25,21 @@ class Kernel extends ConsoleKernel
                 ->where('expires_at', '<=', $now)
                 ->get();
 
+            foreach ($items as $req) {
+                // 4 = "Просрочена"
+                $req->status = 4;
+                $req->save();
+
+                // Создаём дубликат с новым дедлайном (+2 часа), статус 0 = "Открыто"
+                ComputerRequest::create([
+                    'computer_id' => $req->computer_id,
+                    'problem_id'  => $req->problem_id,
+                    'solution_id' => null,
+                    'status'      => 0,
+                    'expires_at'  => Carbon::now()->addHours(2),
+                ]);
+            }
+        })->everyMinute();
     }
 
     /**
