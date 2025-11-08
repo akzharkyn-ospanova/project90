@@ -27,8 +27,13 @@ class PhoneSolution extends Model
         'updated_at' => 'datetime:Y-m-d H:i:s',
     ];
 
-    public function problem(): BelongsTo
+    public function problems(): BelongsTo
     {
         return $this->belongsTo(PhoneProblem::class, 'problem_id');
+    }
+
+    public function phone_request()
+    {
+        return $this->hasMany(PhoneRequest::class);
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use App\Http\ServicePhone\PhoneService;
 use App\Models\ComputerRequest;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
@@ -13,11 +14,19 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
 
-    $schedule->command('requests:update-overdue')->everyMinute(); //принтер
+        $schedule->call(function (PhoneService $phoneService) {
+            $phoneService->checkExpiration();
+        });
 
-    $schedule->command('app:check-expired-requests')->everyMinute(); // для кондиционеров
+        $schedule->command('requests:expire')->everyMinute();
 
-    $schedule->command('requests:expire')->everyMinute(); //Кернел для компьютера
+
+        $schedule->command('requests:update-overdue')->everyMinute(); //принтер
+
+        $schedule->command('app:check-expired-requests')->everyMinute(); // для кондиционеров
+
+        $schedule->command('requests:expire')->everyMinute(); //Кернел для компьютера
+
         $schedule->call(function () {
             $now = Carbon::now();
             // Берём все открытые, у которых дедлайн прошёл

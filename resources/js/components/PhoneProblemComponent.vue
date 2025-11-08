@@ -8,7 +8,7 @@
     </body>
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
       <button class="btn btn-secondary" @click="showModal('create')" type="button">Создать поломку
-        <i class="fa-solid fa-plus"></i></button>
+      </button>
     </div>
 
     <table class="table table-hover">
@@ -29,9 +29,7 @@
           <td>{{ problem.updated_at }}</td>
 
           <div class="btn-group" role="group" aria-label="Basic example">
-            <button type="button" class="btn btn-outline-warning btn"
-              @click="showModal('update', problem)">Редактировать
-              <i class="fa-solid fa-file-pen"></i>
+            <button type="button" class="btn btn-warning btn" @click="showModal('update', problem)">Редактировать
             </button>
           </div>
         </tr>
@@ -162,9 +160,6 @@ export default {
         console.log(response, 'Ответ на запрос, массив поломок');
         vue.problems = response.data.problems;
       })
-      .catch(function (error) {
-        console.log('Ошибка запроса данных о поломках', error)
-      });
   },
 
   methods: {
@@ -196,8 +191,6 @@ export default {
           .catch(function (error) {
             if (error.response && error.response.data.errors) {
               vue.errors = error.response.data.errors;
-            } else {
-              console.log('Ошибка при создании поломки:', error);
             }
           });
       }
@@ -211,8 +204,6 @@ export default {
           .catch(function (error) {
             if (error.response && error.response.data.errors) {
               vue.errors = error.response.data.errors;
-            } else {
-              console.log('Ошибка при редактировании поломки:', error);
             }
           });
       }

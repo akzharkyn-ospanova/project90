@@ -31,4 +31,9 @@ class PhoneProblem extends Model
     {
         return $this->hasMany(PhoneSolution::class, 'problem_id');
     }
+
+    public function phone_request()
+    {
+        return $this->hasMany(PhoneRequest::class);
+    }
 }

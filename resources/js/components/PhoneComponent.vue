@@ -8,7 +8,7 @@
     </body>
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
       <button class="btn btn-secondary" @click="showModal('create')" type="button">Создать заявку
-        <i class="fa-solid fa-plus"></i></button>
+      </button>
     </div>
 
     <table class="table table-hover">
@@ -34,19 +34,18 @@
           <td>{{ phone.updated_at }}</td>
 
           <div class="btn-group" role="group" aria-label="Basic example">
-            <button type="button" class="btn btn-outline-warning btn" @click="showModal('update', phone)">Редактировать
-              <i class="fa-solid fa-file-pen"></i>
+            <button type="button" class="btn btn-warning btn" @click="showModal('update', phone)">Редактировать
             </button>
           </div>
           <div class="btn-group" role="group" aria-label="Basic example">
-            <button type="button" class="btn btn-outline-success btn" v-if="phone.status === 0"
+            <button type="button" class="btn btn-success btn" v-if="phone.status === 0"
               @click="activate(phone)">Активировать
-              <i class="fa-solid fa-check" style="color: #3f9d56;"></i></button>
+            </button>
           </div>
           <div class="btn-group" role="group" aria-label="Basic example">
-            <button type="button" class="btn btn-outline-danger btn" v-if="phone.status === 1"
+            <button type="button" class="btn btn-danger btn" v-if="phone.status === 1"
               @click="deactivate(phone)">Деактивировать
-              <i class="fa-solid fa-xmark" style="color: #e20303;"></i></button>
+            </button>
           </div>
         </tr>
       </tbody>
@@ -231,11 +230,7 @@ export default {
     let vue = this;
     axios.get("/api/phones")
       .then(function (response) {
-        console.log(response, 'Ответ на запрос, массив телефонов');
         vue.phones = response.data.phones;
-      })
-      .catch(function (error) {
-        console.log('Ошибка запроса данных о телефонах')
       });
   },
 
@@ -270,8 +265,6 @@ export default {
           .catch(function (error) {
             if (error.response && error.response.data.errors) {
               vue.errors = error.response.data.errors;
-            } else {
-              console.log('Ошибка при создании заявки:', error);
             }
           });
       }
@@ -285,8 +278,6 @@ export default {
           .catch(function (error) {
             if (error.response && error.response.data.errors) {
               vue.errors = error.response.data.errors;
-            } else {
-              console.log('Ошибка при редактировании заявки:', error);
             }
           });
       }
@@ -296,10 +287,6 @@ export default {
       axios.post('/api/phones/activate', phone)
         .then(function (response) {
           phone.status = response.data.status;
-          console.log(response.data);
-        })
-        .catch(function (error) {
-          console.log('Ошибка активации', error);
         });
     },
     deactivate: function (phone) {
@@ -307,10 +294,6 @@ export default {
       axios.post('/api/phones/deactivate', phone)
         .then(function (response) {
           phone.status = response.data.status;
-          console.log(response.data);
-        })
-        .catch(function (error) {
-          console.log('Ошибка деактивации', error);
         });
     },
   },
