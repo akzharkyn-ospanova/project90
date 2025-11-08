@@ -7,8 +7,8 @@
       </h3>
     </body>
     <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-      <button class="btn btn-secondary" @click="showModal('create')" type="button">Создать решение
-        <i class="fa-solid fa-plus"></i></button>
+      <button class="btn btn-secondary" @click="showModal('create')" type="button">Добавить решение
+      </button>
     </div>
 
     <table class="table table-hover">
@@ -23,15 +23,13 @@
       <tbody class="text-center">
         <tr v-for="solution in solutions" :key="solution.id">
           <th scope="row">{{ solution.id }}</th>
-          <td>{{ solution.problem.title }}</td>
+          <td>{{ solution.problems.title }}</td>
           <td>{{ solution.title }}</td>
           <td>{{ solution.created_at }}</td>
           <td>{{ solution.updated_at }}</td>
 
           <div class="btn-group" role="group" aria-label="Basic example">
-            <button type="button" class="btn btn-outline-warning btn"
-              @click="showModal('update', solution)">Редактировать
-              <i class="fa-solid fa-file-pen"></i>
+            <button type="button" class="btn btn-warning btn" @click="showModal('update', solution)">Редактировать
             </button>
           </div>
         </tr>
@@ -159,17 +157,11 @@ export default {
     axios.get("/api/phones/solutions")
       .then(function (response) {
         vue.solutions = response.data.solutions;
-      })
-      .catch(function (error) {
-        console.log('Ошибка запроса данных решений', error);
       });
 
     axios.get("/api/phones/problems")
       .then(function (response) {
         vue.problems = response.data.problems;
-      })
-      .catch(function (error) {
-        console.log('Ошибка запроса данных о поломках', error);
       });
   },
 
@@ -202,8 +194,6 @@ export default {
           .catch(function (error) {
             if (error.response && error.response.data.errors) {
               vue.errors = error.response.data.errors;
-            } else {
-              console.log('Ошибка при создании решения:', error);
             }
           });
       }
@@ -217,8 +207,6 @@ export default {
           .catch(function (error) {
             if (error.response && error.response.data.errors) {
               vue.errors = error.response.data.errors;
-            } else {
-              console.log('Ошибка при редактировании решения:', error);
             }
           });
       }

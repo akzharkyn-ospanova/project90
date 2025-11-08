@@ -11,6 +11,7 @@ use App\Http\Controllers\PrinterRequestController;
 use App\Http\Controllers\PhoneController;
 use App\Http\Controllers\PhoneProblemController;
 use App\Http\Controllers\PhoneSolutionController;
+use App\Http\Controllers\PhoneRequestController;
 use App\Http\Controllers\ComputerController;
 
 use App\Http\Controllers\ComputerProblemController;
@@ -21,8 +22,6 @@ use App\Http\Controllers\ConditionerController;
 use App\Http\Controllers\ConditionerProblemController;
 use App\Http\Controllers\ConditionerSolutionController;
 use App\Http\Controllers\ConditionerRequestController;
-
-
 
 
 
@@ -76,11 +75,16 @@ Route::resource('conditioner-requests', ConditionerRequestController::class)
 Route::apiResources([
     'phones/problems' => PhoneProblemController::class,
     'phones/solutions' => PhoneSolutionController::class,
-    'phones' => PhoneController::class,
+    'phones/requests' => PhoneRequestController::class,
+    'phones' => PhoneController::class
 ]);
 
 Route::post('/phones/activate', [PhoneController::class, 'activate']);
 Route::post('/phones/deactivate', [PhoneController::class, 'deactivate']);
+
+Route::post('/phones/requests/atWork', [PhoneRequestController::class, 'atWork']);
+Route::post('/phones/requests/cancel/{id}', [PhoneRequestController::class, 'cancel']);
+Route::post('/phones/requests/closed/{id}', [PhoneRequestController::class, 'closed']);
 
 // --- COMPUTERS
 Route::apiResource('computers', ComputerController::class)

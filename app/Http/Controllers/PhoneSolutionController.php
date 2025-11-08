@@ -15,7 +15,7 @@ class PhoneSolutionController extends Controller
 
     private function getResponse(): JsonResponse
     {
-        $solutions = PhoneSolution::with('problem')->get();
+        $solutions = PhoneSolution::with('problems')->get();
 
         return response()->json(data: [
             'status' => true,

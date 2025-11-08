@@ -11,6 +11,7 @@ import ConditionerSolutionComponent from "./components/ConditionerSolutionCompon
 import PhoneComponent from "./components/PhoneComponent.vue";
 import PhoneProblemComponent from "./components/PhoneProblemComponent.vue";
 import PhoneSolutionComponent from "./components/PhoneSolutionComponent.vue";
+import PhoneRequestComponent from "./components/PhoneRequestComponent.vue";
 
 import PrinterComponent from "./components/PrinterComponent.vue";
 import PrinterProblems from "./components/PrinterProblems.vue";
@@ -36,6 +37,7 @@ export const routes = [
     { path: "/phones", component: PhoneComponent },
     { path: "/phones/problems", component: PhoneProblemComponent },
     { path: "/phones/solutions", component: PhoneSolutionComponent },
+    { path: "/phones/requests", component: PhoneRequestComponent},
 
     // CONDITIONERS
     { path: "/conditioners", component: ConditionerComponent },
