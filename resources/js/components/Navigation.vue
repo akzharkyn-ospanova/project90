@@ -144,8 +144,29 @@
               <button type="button" class="btn btn-outline-dark">
                 <b>Планшеты</b>
               </button>
-            </router-link>
+            </router-link> 
           </li>
+         <!-- Ноутбуки -->
+          <li class="nav-item d-flex flex-column align-items-center" style="position: relative;">
+            <i class="fa-solid fa-laptop fa-2x" style="color: #000"></i>
+            <button type="button" class="btn btn-outline-dark mt-2" @click="openDropdownLaptops">
+              <b>Ноутбуки</b>
+            </button>
+            <div v-if="openLaptops" class="dropdown-menu show" style="position: absolute; top: 100%; left: 0; z-index: 1000;">
+              <router-link to="/laptops" class="dropdown-item d-flex align-items-center gap-2 fw-semibold" @click="closeDropdownLaptops">   <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i>
+                Система заявок </router-link>
+              <router-link to="/laptops/problems" class="dropdown-item d-flex align-items-center gap-2 fw-semibold" @click="closeDropdownLaptops">     <i class="fa-solid fa-screwdriver-wrench" style="color: #d97706"></i>
+                Справочник поломок</router-link>
+              <router-link to="/laptops/solutions" class="dropdown-item d-flex align-items-center gap-2 fw-semibold" @click="closeDropdownLaptops"> <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i>
+                Справочник решений</router-link>
+                 <router-link to="/laptops/requests"
+                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                @click="closeDropdown">
+                <i class="fa-solid fa-clipboard-check"></i>
+                Заявки </router-link>
+            </div>
+          </li>
+
         </ul>
       </div>
     </div>
@@ -159,10 +180,16 @@
 export default {
   data() {
     return {
-      open: false, // phones
-      openComputers: false, // computers
-      openConditioners: false, // conditioners
-      openPrinters: false, // printers
+      // Phones
+      open: false,
+      // Computers
+      openComputers: false,
+      // Conditioners
+      openConditioners: false,
+      // Printers
+      openPrinters: false,
+      // Laptops
+      openLaptops: false,
     };
   },
   mounted() {
@@ -183,6 +210,14 @@ export default {
     },
     closeDropdownPrinters() {
       this.openPrinters = false;
+    },
+
+    // Laptops
+    openDropdownLaptops() {
+      this.openLaptops = !this.openLaptops;
+    },
+    closeDropdownLaptops() {
+      this.openLaptops = false;
     },
 
     // Conditioners

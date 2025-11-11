@@ -23,7 +23,10 @@ use App\Http\Controllers\ConditionerProblemController;
 use App\Http\Controllers\ConditionerSolutionController;
 use App\Http\Controllers\ConditionerRequestController;
 
-
+use App\Http\Controllers\LaptopController;
+use App\Http\Controllers\LaptopProblemController;
+use App\Http\Controllers\LaptopSolutionController;
+use App\Http\Controllers\LaptopRequestController;
 
 /*
 |--------------------------------------------------------------------------
@@ -90,6 +93,38 @@ Route::post('/phones/requests/closed/{id}', [PhoneRequestController::class, 'clo
 Route::apiResource('computers', ComputerController::class)
     ->only(['index', 'store', 'update']);
 
+Route::patch(
+    'computers/{computer}/toggle',
+    [ComputerController::class, 'deactivate']
+)->name('computers.toggle');
+
+
+// --- LAPTOPS ---
+
+Route::apiResource('laptops', LaptopController::class)
+    ->only(['index', 'store', 'update']);
+
+Route::patch('laptops/{laptop}/toggle', [LaptopController::class, 'toggle'])
+    ->name('laptops.toggle');
+
+Route::get('/laptop-problems', [LaptopProblemController::class, 'index']);
+Route::post('/laptop-problems', [LaptopProblemController::class, 'store']);
+Route::put('/laptop-problems/{id}', [LaptopProblemController::class, 'update']);
+
+
+Route::get('/laptop-solutions', [LaptopSolutionController::class, 'index']);
+Route::post('/laptop-solutions', [LaptopSolutionController::class, 'store']);
+Route::put('/laptop-solutions/{id}', [LaptopSolutionController::class, 'update']);
+
+Route::apiResource('laptop-requests', LaptopRequestController::class)
+    ->only(['index', 'store']);
+
+Route::patch('laptop-requests/{laptopRequest}/take', [LaptopRequestController::class, 'take']);
+Route::patch('laptop-requests/{laptopRequest}/close', [LaptopRequestController::class, 'close']);
+Route::patch('laptop-requests/{laptopRequest}/cancel', [LaptopRequestController::class, 'cancel']);
+
+
+
 Route::patch('computers/{computer}/toggle', [ComputerController::class, 'deactivate'])
     ->name('computers.toggle');
 
@@ -105,3 +140,4 @@ Route::post('/computer-requests', [ComputerRequestController::class, 'store']);
 Route::patch('/computer-requests/{computerRequest}/take', [ComputerRequestController::class, 'take']);
 Route::patch('/computer-requests/{computerRequest}/close', [ComputerRequestController::class, 'close']);
 Route::patch('/computer-requests/{computerRequest}/cancel', [ComputerRequestController::class, 'cancel']);
+

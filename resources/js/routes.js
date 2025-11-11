@@ -16,12 +16,18 @@ import PhoneRequestComponent from "./components/PhoneRequestComponent.vue";
 import PrinterComponent from "./components/PrinterComponent.vue";
 import PrinterProblems from "./components/PrinterProblems.vue";
 import PrinterSolutions from "./components/PrinterSolutions.vue";
-
-import TabletComponent from "./components/TabletComponent.vue";
 import PrinterRequestComponent from "./components/PrinterRequestComponent.vue";
 
+import LaptopComponent from "./components/LaptopComponent.vue";
+import LaptopProblemComponent from "./components/LaptopProblemComponent.vue";
+import LaptopSolutionComponent from "./components/LaptopSolutionComponent.vue";
+import LaptopRequestComponent from './components/LaptopRequestComponent.vue';
+
+
+import TabletComponent from "./components/TabletComponent.vue";
+
 export const routes = [
-    //  PRINTERS
+    // PRINTERS
     { path: "/printers", component: PrinterComponent },
     { path: "/printers/problems", component: PrinterProblems },
     { path: "/printers/solutions", component: PrinterSolutions },
@@ -37,17 +43,21 @@ export const routes = [
     { path: "/phones", component: PhoneComponent },
     { path: "/phones/problems", component: PhoneProblemComponent },
     { path: "/phones/solutions", component: PhoneSolutionComponent },
-    { path: "/phones/requests", component: PhoneRequestComponent},
+    { path: "/phones/requests", component: PhoneRequestComponent },
 
     // CONDITIONERS
     { path: "/conditioners", component: ConditionerComponent },
     { path: "/conditioners/problems", component: ConditionerProblemComponent },
-    {
-        path: "/conditioners/solutions",
-        component: ConditionerSolutionComponent,
-    },
+    { path: "/conditioners/solutions", component: ConditionerSolutionComponent },
     { path: "/conditioners/requests", component: ConditionerRequestComponent },
 
-    //  TABLETS
+    // LAPTOPS
+    { path: "/laptops", component: LaptopComponent },
+    { path: "/laptops/problems", component: LaptopProblemComponent },
+    { path: "/laptops/solutions", component: LaptopSolutionComponent },
+    { path: '/laptops/requests', component: LaptopRequestComponent },
+
+
+    // TABLETS
     { path: "/tablets", component: TabletComponent },
 ];
