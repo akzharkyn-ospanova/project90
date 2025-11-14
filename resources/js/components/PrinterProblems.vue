@@ -4,7 +4,7 @@
 
     <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-3">
       <button class="btn btn-secondary" @click="showModal('create')">
-        Добавить поломку <i class="fa-solid fa-plus"></i>
+        Добавить поломку
       </button>
     </div>
 
@@ -14,8 +14,8 @@
           <th>#</th>
           <th>Название</th>
           <th>Описание</th>
-          <th>Дата создания</th>
-          <th>Дата изменения</th>
+          <th>Дата добавления</th>
+          <th>Дата редактирования</th>
           <th>Действия</th>
         </tr>
       </thead>
@@ -30,7 +30,7 @@
           <td>{{ problem.created_at }}</td>
           <td>{{ problem.updated_at }}</td>
           <td>
-            <div class="btn-group btn-group-sm">
+            <div class="d-flex justify-content-center gap-2">
               <button class="btn btn-warning btn-sm" @click="showModal('edit', problem)">
                 Редактировать
               </button>
@@ -40,22 +40,29 @@
       </tbody>
     </table>
 
-    
+    <!-- CREATE MODAL -->
     <MDBModal v-model="createModal">
       <MDBModalHeader>
         <MDBModalTitle>Добавить поломку</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
-        <div class="mb-3 text-start">
-          <label class="form-label">Название</label>
-          <input type="text" class="form-control" v-model="form.title" />
-          <div v-if="errors.title" class="text-danger mt-1">{{ errors.title[0] }}</div>
-        </div>
-        <div class="mb-3 text-start">
-          <label class="form-label">Описание</label>
-          <textarea class="form-control" rows="4" v-model="form.description"></textarea>
-          <div v-if="errors.description" class="text-danger mt-1">{{ errors.description[0] }}</div>
-        </div>
+        <form>
+          <div class="mb-3 text-start">
+            <label class="form-label">Название</label>
+            <input type="text" class="form-control" v-model="form.title" />
+            <div v-if="errors.title" class="alert alert-danger mt-1">
+              <span v-for="msg in errors.title" :key="msg">{{ msg }}</span>
+            </div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label class="form-label">Описание</label>
+            <textarea class="form-control" rows="4" v-model="form.description"></textarea>
+            <div v-if="errors.description" class="alert alert-danger mt-1">
+              <span v-for="msg in errors.description" :key="msg">{{ msg }}</span>
+            </div>
+          </div>
+        </form>
       </MDBModalBody>
       <MDBModalFooter>
         <MDBBtn color="secondary" @click="showModal('create')">Закрыть</MDBBtn>
@@ -63,22 +70,29 @@
       </MDBModalFooter>
     </MDBModal>
 
-
+    <!-- EDIT MODAL -->
     <MDBModal v-model="editModal">
       <MDBModalHeader>
         <MDBModalTitle>Редактировать поломку</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
-        <div class="mb-3 text-start">
-          <label class="form-label">Название</label>
-          <input type="text" class="form-control" v-model="form.title" />
-          <div v-if="errors.title" class="text-danger mt-1">{{ errors.title[0] }}</div>
-        </div>
-        <div class="mb-3 text-start">
-          <label class="form-label">Описание</label>
-          <textarea class="form-control" rows="4" v-model="form.description"></textarea>
-          <div v-if="errors.description" class="text-danger mt-1">{{ errors.description[0] }}</div>
-        </div>
+        <form>
+          <div class="mb-3 text-start">
+            <label class="form-label">Название</label>
+            <input type="text" class="form-control" v-model="form.title" />
+            <div v-if="errors.title" class="alert alert-danger mt-1">
+              <span v-for="msg in errors.title" :key="msg">{{ msg }}</span>
+            </div>
+          </div>
+
+          <div class="mb-3 text-start">
+            <label class="form-label">Описание</label>
+            <textarea class="form-control" rows="4" v-model="form.description"></textarea>
+            <div v-if="errors.description" class="alert alert-danger mt-1">
+              <span v-for="msg in errors.description" :key="msg">{{ msg }}</span>
+            </div>
+          </div>
+        </form>
       </MDBModalBody>
       <MDBModalFooter>
         <MDBBtn color="secondary" @click="showModal('edit')">Закрыть</MDBBtn>
@@ -104,7 +118,6 @@ export default {
   data() {
     return {
       problems: [],
-      loading: false,
       createModal: false,
       editModal: false,
       errors: {},
@@ -116,12 +129,10 @@ export default {
   },
   methods: {
     loadProblems() {
-      this.loading = true;
       axios
         .get('/api/printers/problems')
         .then(r => { this.problems = r.data.problems || []; })
-        .catch(console.error)
-        .finally(() => { this.loading = false; });
+        .catch(console.error);
     },
     showModal(mode, problem = null) {
       this.errors = {};
@@ -155,7 +166,7 @@ export default {
 </script>
 
 <style scoped>
-  .table th, .table td { vertical-align: middle; }
-  .text-start { text-align: left; }
-  .badge { font-size: .85rem; }
+.table th, .table td { vertical-align: middle; }
+.text-start { text-align: left; }
+.badge { font-size: .85rem; }
 </style>

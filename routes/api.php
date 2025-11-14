@@ -53,6 +53,7 @@ Route::post('/printer-requests', [PrinterRequestController::class, 'store']);
 Route::patch('/printer-requests/{id}/take', [PrinterRequestController::class, 'takeInWork']);
 Route::patch('/printer-requests/{printerRequest}/close', [PrinterRequestController::class, 'close']);
 Route::patch('/printer-requests/{printerRequest}/cancel', [PrinterRequestController::class, 'cancel']);
+Route::patch('/printer-requests/{id}', [PrinterRequestController::class, 'update']);
 
 // --- CONDITIONERS ---
 Route::resource('conditioners', ConditionerController::class)->only([
@@ -68,7 +69,7 @@ Route::resource('conditioner-problems', ConditionerProblemController::class)
 
 Route::resource('conditioner-solutions', ConditionerSolutionController::class)
     ->only(['index', 'store', 'update']);
-  
+
 Route::resource('conditioner-requests', ConditionerRequestController::class)
     ->only(['index', 'store', 'update']);
 
@@ -97,7 +98,22 @@ Route::patch(
     'computers/{computer}/toggle',
     [ComputerController::class, 'deactivate']
 )->name('computers.toggle');
+Route::patch('computers/{computer}/toggle', [ComputerController::class, 'deactivate'])
+    ->name('computers.toggle');
 
+// problems
+Route::resource('computer-problems', ComputerProblemController::class)
+    ->only(['index', 'store', 'update']);
+
+// solutions
+Route::resource('computer-solutions', ComputerSolutionController::class)
+    ->only(['index', 'store', 'update']);
+Route::get('computer-requests', [ComputerRequestController::class, 'index']);
+Route::post('computer-requests', [ComputerRequestController::class, 'store']);
+Route::patch('computer-requests/{computerRequest}', [ComputerRequestController::class, 'update']); // <--- НОВЫЙ
+Route::patch('computer-requests/{computerRequest}/take',   [ComputerRequestController::class, 'take']);
+Route::patch('computer-requests/{computerRequest}/close',  [ComputerRequestController::class, 'close']);
+Route::patch('computer-requests/{computerRequest}/cancel', [ComputerRequestController::class, 'cancel']);
 
 // --- LAPTOPS ---
 
@@ -122,22 +138,3 @@ Route::apiResource('laptop-requests', LaptopRequestController::class)
 Route::patch('laptop-requests/{laptopRequest}/take', [LaptopRequestController::class, 'take']);
 Route::patch('laptop-requests/{laptopRequest}/close', [LaptopRequestController::class, 'close']);
 Route::patch('laptop-requests/{laptopRequest}/cancel', [LaptopRequestController::class, 'cancel']);
-
-
-
-Route::patch('computers/{computer}/toggle', [ComputerController::class, 'deactivate'])
-    ->name('computers.toggle');
-
-// problems
-Route::resource('computer-problems', ComputerProblemController::class)
-    ->only(['index', 'store', 'update']);
-
-// solutions
-Route::resource('computer-solutions', ComputerSolutionController::class)
-    ->only(['index', 'store', 'update']);
-Route::get('/computer-requests', [ComputerRequestController::class, 'index']);
-Route::post('/computer-requests', [ComputerRequestController::class, 'store']);
-Route::patch('/computer-requests/{computerRequest}/take', [ComputerRequestController::class, 'take']);
-Route::patch('/computer-requests/{computerRequest}/close', [ComputerRequestController::class, 'close']);
-Route::patch('/computer-requests/{computerRequest}/cancel', [ComputerRequestController::class, 'cancel']);
-

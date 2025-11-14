@@ -21,7 +21,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('requests:expire')->everyMinute();
 
 
-        $schedule->command('requests:update-overdue')->everyMinute(); //принтер
+        $schedule->command('requests:expire-printers')->everyMinute();
 
         $schedule->command('app:check-expired-requests')->everyMinute(); // для кондиционеров
 
@@ -49,6 +49,8 @@ class Kernel extends ConsoleKernel
                 ]);
             }
         })->everyMinute();
+
+        
     }
 
     /**

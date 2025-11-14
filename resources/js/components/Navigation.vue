@@ -10,71 +10,65 @@
 
       <div class="collapse navbar-collapse" id="navbarText">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-3">
+
           <!-- PRINTERS -->
           <li class="nav-item d-flex flex-column align-items-center position-relative">
-            <i class="fa-solid fa-print fa-2x" style="color: #2c8ae8"></i>
-            <button type="button" class="btn btn-outline-info mt-2" @click="openDropdownPrinters">
+            <i class="fa-solid fa-print fa-2x" style="color:#2c8ae8"></i>
+            <button type="button" class="btn btn-outline-info mt-2" @click.stop="openMenu('printers')">
               <b>Принтеры</b>
             </button>
-            <div v-if="openPrinters" class="dropdown-menu show" style="
-                                position: absolute;
-                                top: 100%;
-                                left: 0;
-                                z-index: 1000;
-                            ">
-              <router-link to="/printers" class="dropdown-item" @click="closeDropdownPrinters">
-                Список принтеров
+            <div v-if="openPrinters" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+              style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;" @click.stop>
+              <router-link to="/printers"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i> Система заявок
               </router-link>
-              <router-link to="/printers/problems" class="dropdown-item" @click="closeDropdownPrinters">
-                Проблемы принтеров
+              <router-link to="/printers/problems"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-screwdriver-wrench" style="color:#d97706;"></i> Справочник поломок
               </router-link>
-              <router-link to="/printers/solutions" class="dropdown-item" @click="closeDropdownPrinters">
-                Решения проблем
+              <router-link to="/printers/solutions"
+                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i> Справочник решений
               </router-link>
-              <router-link to="/printers/requests" class="dropdown-item" @click="closeDropdownPrinters">
-                Заявки
+              <router-link to="/printers/requests"
+                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-check" style="color:#2563eb;"></i> Заявки
               </router-link>
             </div>
           </li>
 
           <!-- COMPUTERS -->
           <li class="nav-item d-flex flex-column align-items-center position-relative">
-            <i class="fa-solid fa-computer fa-2x" style="color: #96df77; margin-bottom: 8px"></i>
-            <button type="button" class="btn btn-outline-success" @click="toggleComputersDropdown">
+            <i class="fa-solid fa-computer fa-2x" style="color:#96df77; margin-bottom:8px;"></i>
+            <button type="button" class="btn btn-outline-success" @click.stop="openMenu('computers')">
               <b>Компьютеры</b>
             </button>
-
-            <div v-if="openComputers" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2" style="
-                                position: absolute;
-                                top: 105%;
-                                background: #f8f9fa;
-                                min-width: 230px;
-                            ">
+            <div v-if="openComputers" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+              style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;" @click.stop>
               <router-link to="/computers"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
-                style="transition: all 0.2s; color: #1e293b" @click="closeComputersDropdown">
-                <i class="fa-solid fa-clipboard-list" style="color: #2563eb"></i>
-                Система заявок
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i> Система заявок
               </router-link>
-
               <router-link to="/computers/problems"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
-                style="transition: all 0.2s; color: #1e293b" @click="closeComputersDropdown">
-                <i class="fa-solid fa-screwdriver-wrench" style="color: #d97706"></i>
-                Справочник поломок
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-screwdriver-wrench" style="color:#d97706;"></i> Справочник поломок
               </router-link>
-
               <router-link to="/computers/solutions"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
-                style="transition: all 0.2s; color: #1e293b" @click="closeComputersDropdown">
-                <i class="fa-solid fa-lightbulb" style="color: #16a34a"></i>
-                Справочник решений
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i> Справочник решений
               </router-link>
               <router-link to="/computers/requests"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
-                @click="closeComputersDropdown">
-                <i class="fa-solid fa-clipboard-check"></i>
-                Заявки
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-check" style="color:#2563eb;"></i> Заявки
               </router-link>
             </div>
           </li>
@@ -82,88 +76,101 @@
           <!-- PHONES -->
           <li class="nav-item d-flex flex-column align-items-center position-relative">
             <i class="fa-solid fa-mobile-screen-button fa-2x" style="color:#FFD43B; margin-bottom:8px;"></i>
-            <button type="button" class="btn btn-outline-warning" @click="openDropdown">
+            <button type="button" class="btn btn-outline-warning" @click.stop="openMenu('phones')">
               <b>Телефоны</b>
             </button>
-            <div v-if="open" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
-              style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;">
+            <div v-if="openPhones" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+              style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;" @click.stop>
               <router-link to="/phones"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
-                @click="closeDropdown">
-                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i>
-                Система заявок </router-link>
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i> Система заявок
+              </router-link>
               <router-link to="/phones/problems"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
-                @click="closeDropdown">
-                <i class="fa-solid fa-screwdriver-wrench" style="color:#d97706;"></i>
-                Справочник поломок </router-link>
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-screwdriver-wrench" style="color:#d97706;"></i> Справочник поломок
+              </router-link>
               <router-link to="/phones/solutions"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
-                @click="closeDropdown">
-                <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i>
-                Справочник решений </router-link>
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i> Справочник решений
+              </router-link>
               <router-link to="/phones/requests"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
-                @click="closeDropdown">
-                <i class="fa-solid fa-clipboard-check"></i>
-                Заявки </router-link>
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-check"></i> Заявки
+              </router-link>
             </div>
           </li>
 
           <!-- CONDITIONERS -->
-          <li class="nav-item d-flex flex-column align-items-center position-relative" style="margin-left: 10px">
+          <li class="nav-item d-flex flex-column align-items-center position-relative" style="margin-left:10px;">
             <i class="fa-solid fa-fan fa-2x text-danger"></i>
-            <button type="button" class="btn btn-outline-danger mt-2" @click="openDropdownConditioners">
+            <button type="button" class="btn btn-outline-danger mt-2" @click.stop="openMenu('conditioners')">
               <b>Кондиционеры</b>
             </button>
-            <div v-if="openConditioners" class="dropdown-menu show" style="
-                                position: absolute;
-                                top: 100%;
-                                left: 0;
-                                z-index: 1000;
-                            ">
-              <router-link to="/conditioners" class="dropdown-item" @click="closeDropdownConditioners">
-                Кондиционеры
+            <div v-if="openConditioners" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+              style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;" @click.stop>
+              <router-link to="/conditioners"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i> Система заявок
               </router-link>
-              <router-link to="/conditioners/problems" class="dropdown-item" @click="closeDropdownConditioners">
-                Проблемы
+              <router-link to="/conditioners/problems"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-screwdriver-wrench" style="color:#d97706;"></i> Справочник поломок
               </router-link>
-              <router-link to="/conditioners/solutions" class="dropdown-item" @click="closeDropdownConditioners">
-                Решения
+              <router-link to="/conditioners/solutions"
+                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i> Справочник решений
               </router-link>
-              <router-link to="/conditioners/requests" class="dropdown-item" @click="closeDropdownConditioners">
-                Заявки
+              <router-link to="/conditioners/requests"
+                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-check"></i> Заявки
               </router-link>
             </div>
           </li>
 
           <!-- TABLETS -->
           <li class="nav-item d-flex flex-column align-items-center">
-            <i class="fa-solid fa-tablet-button fa-2x" style="color: #7f296f"></i>
+            <i class="fa-solid fa-tablet-button fa-2x" style="color:#7f296f"></i>
             <router-link to="/tablets" class="nav-link">
-              <button type="button" class="btn btn-outline-dark">
-                <b>Планшеты</b>
-              </button>
-            </router-link> 
+              <button type="button" class="btn btn-outline-dark"><b>Планшеты</b></button>
+            </router-link>
           </li>
-         <!-- Ноутбуки -->
-          <li class="nav-item d-flex flex-column align-items-center" style="position: relative;">
-            <i class="fa-solid fa-laptop fa-2x" style="color: #000"></i>
-            <button type="button" class="btn btn-outline-dark mt-2" @click="openDropdownLaptops">
+
+          <!-- LAPTOPS -->
+          <li class="nav-item d-flex flex-column align-items-center position-relative">
+            <i class="fa-solid fa-laptop fa-2x" style="color:#000"></i>
+            <button type="button" class="btn btn-outline-dark mt-2" @click.stop="openMenu('laptops')">
               <b>Ноутбуки</b>
             </button>
-            <div v-if="openLaptops" class="dropdown-menu show" style="position: absolute; top: 100%; left: 0; z-index: 1000;">
-              <router-link to="/laptops" class="dropdown-item d-flex align-items-center gap-2 fw-semibold" @click="closeDropdownLaptops">   <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i>
-                Система заявок </router-link>
-              <router-link to="/laptops/problems" class="dropdown-item d-flex align-items-center gap-2 fw-semibold" @click="closeDropdownLaptops">     <i class="fa-solid fa-screwdriver-wrench" style="color: #d97706"></i>
-                Справочник поломок</router-link>
-              <router-link to="/laptops/solutions" class="dropdown-item d-flex align-items-center gap-2 fw-semibold" @click="closeDropdownLaptops"> <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i>
-                Справочник решений</router-link>
-                 <router-link to="/laptops/requests"
+            <div v-if="openLaptops" class="dropdown-menu show shadow-lg border-0 rounded-4 px-2 py-2"
+              style="position:absolute; top:105%; background:#f8f9fa; min-width:230px;" @click.stop>
+              <router-link to="/laptops"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i> Система заявок
+              </router-link>
+              <router-link to="/laptops/problems"
+                class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-screwdriver-wrench" style="color:#d97706;"></i> Справочник поломок
+              </router-link>
+              <router-link to="/laptops/solutions"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
-                @click="closeDropdown">
-                <i class="fa-solid fa-clipboard-check"></i>
-                Заявки </router-link>
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-lightbulb" style="color:#16a34a;"></i> Справочник решений
+              </router-link>
+              <router-link to="/laptops/requests"
+                class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
+                style="transition:all .2s; color:#1e293b;" @click="closeAll">
+                <i class="fa-solid fa-clipboard-check"></i> Заявки
+              </router-link>
             </div>
           </li>
 
@@ -173,67 +180,40 @@
   </nav>
 
   <router-view />
-
 </template>
 
 <script>
 export default {
   data() {
     return {
-      // Phones
-      open: false,
-      // Computers
-      openComputers: false,
-      // Conditioners
-      openConditioners: false,
-      // Printers
       openPrinters: false,
-      // Laptops
+      openComputers: false,
+      openPhones: false,
+      openConditioners: false,
       openLaptops: false,
     };
   },
   mounted() {
-    console.log("Navigation component mounted");
+    document.addEventListener('click', this.closeAll);
+  },
+  beforeUnmount() {
+    document.removeEventListener('click', this.closeAll);
   },
   methods: {
-    // Phones
-    openDropdown() {
-      this.open = !this.open;
+    openMenu(which) {
+      this.closeAll();
+      if (which === 'printers') this.openPrinters = true;
+      if (which === 'computers') this.openComputers = true;
+      if (which === 'phones') this.openPhones = true;
+      if (which === 'conditioners') this.openConditioners = true;
+      if (which === 'laptops') this.openLaptops = true;
     },
-    closeDropdown() {
-      this.open = false;
-    },
-
-    // Printers
-    openDropdownPrinters() {
-      this.openPrinters = !this.openPrinters;
-    },
-    closeDropdownPrinters() {
+    closeAll() {
       this.openPrinters = false;
-    },
-
-    // Laptops
-    openDropdownLaptops() {
-      this.openLaptops = !this.openLaptops;
-    },
-    closeDropdownLaptops() {
-      this.openLaptops = false;
-    },
-
-    // Conditioners
-    openDropdownConditioners() {
-      this.openConditioners = !this.openConditioners;
-    },
-    closeDropdownConditioners() {
-      this.openConditioners = false;
-    },
-
-    // Computers
-    toggleComputersDropdown() {
-      this.openComputers = !this.openComputers;
-    },
-    closeComputersDropdown() {
       this.openComputers = false;
+      this.openPhones = false;
+      this.openConditioners = false;
+      this.openLaptops = false;
     },
   },
 };

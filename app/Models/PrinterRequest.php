@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Carbon;
 
 class PrinterRequest extends Model
 {
@@ -20,12 +21,6 @@ class PrinterRequest extends Model
         'problem_id',
         'solution_id',
         'status',
-        'expires_at'
-    ];
-
-    protected $guarded = [
-      'created_at',
-      'updated_at',
     ];
 
     protected $casts = [
@@ -33,6 +28,15 @@ class PrinterRequest extends Model
         'updated_at' => 'datetime:Y-m-d H:i:s',
         'expires_at' => 'datetime:Y-m-d H:i:s',
     ];
+
+    protected static function booted()
+    {
+        static::creating(function ($request) {
+            if (!$request->expires_at) {
+                $request->expires_at = Carbon::now()->addHours(2);
+            }
+        });
+    }
 
     public function printer() {
         return $this->belongsTo(Printer::class);
@@ -64,5 +68,4 @@ class PrinterRequest extends Model
         }
         return $this->status;
     }
-
 }

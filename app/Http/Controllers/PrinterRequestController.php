@@ -23,8 +23,7 @@ class PrinterRequestController extends Controller
             'problem_id' => 'required|exists:printer_problems,id',
         ]);
 
-        $data['status'] = 0;
-        $data['expires_at'] = now()->addHours(2);
+        $data['status'] = PrinterRequest::STATUS_OPEN;
         $data['solution_id'] = null; 
 
         PrinterRequest::create($data);
@@ -32,6 +31,26 @@ class PrinterRequestController extends Controller
         return $this->index();
     }
 
+
+    public function update(Request $request, $id)
+    {
+        $printerRequest = PrinterRequest::findOrFail($id);
+
+        if ($printerRequest->status !== 0) {
+            throw ValidationException::withMessages([
+                'status' => ['Редактировать можно только открытые заявки.']
+            ]);
+        }
+
+        $validated = $request->validate([
+            'printer_id' => 'required|exists:printers,id',
+            'problem_id' => 'required|exists:printer_problems,id',
+        ]);
+
+        $printerRequest->update($validated);
+
+        return $this->refreshData();
+    }
 
     public function takeInWork($id)
     {

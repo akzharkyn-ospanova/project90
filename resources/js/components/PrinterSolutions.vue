@@ -4,7 +4,7 @@
 
     <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-3">
       <button class="btn btn-secondary" @click="showModal('create')">
-        Добавить решение <i class="fa-solid fa-plus"></i>
+        Добавить решение 
       </button>
     </div>
 
@@ -12,8 +12,8 @@
       <thead class="text-center">
         <tr>
           <th>#</th>
-          <th>Поломка</th>
-          <th>Решение</th>
+          <th>Название поломки</th>
+          <th>Название решения</th>
           <th>Дата добавления</th>
           <th>Дата редактирования</th>
           <th>Действия</th>
@@ -40,7 +40,6 @@
       </tbody>
     </table>
 
-
     <MDBModal v-model="createModal">
       <MDBModalHeader>
         <MDBModalTitle>Добавить решение</MDBModalTitle>
@@ -52,15 +51,16 @@
             <option disabled value="">Выберите поломку</option>
             <option v-for="p in problems" :key="p.id" :value="p.id">{{ p.title }}</option>
           </select>
-          <div v-if="errors.problem_id" class="text-danger mt-1">
-            {{ errors.problem_id[0] }}
+          <div v-if="errors.problem_id" class="alert alert-danger mt-1">
+            <span v-for="msg in errors.problem_id" :key="msg">{{ msg }}</span>
           </div>
         </div>
+
         <div class="mb-3 text-start">
           <label class="form-label">Название решения</label>
           <input type="text" class="form-control" placeholder="Введите название решения" v-model="newSolution.title"/>
-          <div v-if="errors.title" class="text-danger mt-1">
-            {{ errors.title[0] }}
+          <div v-if="errors.title" class="alert alert-danger mt-1">
+            <span v-for="msg in errors.title" :key="msg">{{ msg }}</span>
           </div>
         </div>
       </MDBModalBody>
@@ -69,7 +69,6 @@
         <MDBBtn color="success" @click="save('create')">Сохранить</MDBBtn>
       </MDBModalFooter>
     </MDBModal>
-
 
     <MDBModal v-model="editModal">
       <MDBModalHeader>
@@ -82,15 +81,16 @@
             <option disabled value="">Выберите поломку</option>
             <option v-for="p in problems" :key="p.id" :value="p.id">{{ p.title }}</option>
           </select>
-          <div v-if="errors.problem_id" class="text-danger mt-1">
-            {{ errors.problem_id[0] }}
+          <div v-if="errors.problem_id" class="alert alert-danger mt-1">
+            <span v-for="msg in errors.problem_id" :key="msg">{{ msg }}</span>
           </div>
         </div>
+
         <div class="mb-3 text-start">
           <label class="form-label">Название решения</label>
           <input type="text" class="form-control" placeholder="Введите название решения" v-model="currentSolution.title"/>
-          <div v-if="errors.title" class="text-danger mt-1">
-            {{ errors.title[0] }}
+          <div v-if="errors.title" class="alert alert-danger mt-1">
+            <span v-for="msg in errors.title" :key="msg">{{ msg }}</span>
           </div>
         </div>
       </MDBModalBody>
@@ -158,7 +158,7 @@ export default {
         }
         await this.loadData(); 
       } catch (err) {
-        if (err.response?.status === 422) this.errors = err.response.data.errors;
+        if (err.response?.status === 422) this.errors = err.response.data.errors || {};
         else console.error("Ошибка сохранения:", err);
       }
     },
