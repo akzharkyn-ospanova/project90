@@ -24,8 +24,6 @@ import LaptopSolutionComponent from "./components/LaptopSolutionComponent.vue";
 import LaptopRequestComponent from './components/LaptopRequestComponent.vue';
 
 
-import TabletComponent from "./components/TabletComponent.vue";
-
 export const routes = [
     // PRINTERS
     { path: "/printers", component: PrinterComponent },
@@ -43,7 +41,7 @@ export const routes = [
     { path: "/phones", component: PhoneComponent },
     { path: "/phones/problems", component: PhoneProblemComponent },
     { path: "/phones/solutions", component: PhoneSolutionComponent },
-    { path: "/phones/requests", component: PhoneRequestComponent },
+    { path: "/phones/requests", component: PhoneRequestComponent},
 
     // CONDITIONERS
     { path: "/conditioners", component: ConditionerComponent },
@@ -56,8 +54,4 @@ export const routes = [
     { path: "/laptops/problems", component: LaptopProblemComponent },
     { path: "/laptops/solutions", component: LaptopSolutionComponent },
     { path: '/laptops/requests', component: LaptopRequestComponent },
-
-
-    // TABLETS
-    { path: "/tablets", component: TabletComponent },
 ];

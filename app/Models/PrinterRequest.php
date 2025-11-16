@@ -50,6 +50,7 @@ class PrinterRequest extends Model
         return $this->belongsTo(PrinterSolutions::class, 'solution_id')->withDefault();
     }
 
+
     public function getStatusLabelAttribute()
     {
         return match($this->status) {

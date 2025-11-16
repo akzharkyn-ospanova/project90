@@ -37,7 +37,7 @@
               <router-link to="/printers/requests"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @click="closeAll">
-                <i class="fa-solid fa-clipboard-check" style="color:#2563eb;"></i> Заявки
+                <i class="fa-solid fa-clipboard-check"></i> Справочник заявок
               </router-link>
             </div>
           </li>
@@ -68,7 +68,7 @@
               <router-link to="/computers/requests"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @click="closeAll">
-                <i class="fa-solid fa-clipboard-check" style="color:#2563eb;"></i> Заявки
+                <i class="fa-solid fa-clipboard-check"></i> Справочник заявок
               </router-link>
             </div>
           </li>
@@ -84,7 +84,7 @@
               <router-link to="/phones"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @click="closeAll">
-                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i> Система заявок
+                <i class="fa-solid fa-clipboard-list" style="color:#2563eb;"></i> Справочник телефонов
               </router-link>
               <router-link to="/phones/problems"
                 class="dropdown-item py-2 px-3 rounded-3 mb-1 d-flex align-items-center gap-2 fw-semibold"
@@ -99,7 +99,7 @@
               <router-link to="/phones/requests"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @click="closeAll">
-                <i class="fa-solid fa-clipboard-check"></i> Заявки
+                <i class="fa-solid fa-clipboard-check"></i> Справочник заявок
               </router-link>
             </div>
           </li>
@@ -130,17 +130,9 @@
               <router-link to="/conditioners/requests"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @click="closeAll">
-                <i class="fa-solid fa-clipboard-check"></i> Заявки
+                <i class="fa-solid fa-clipboard-check"></i> Справочник заявок
               </router-link>
             </div>
-          </li>
-
-          <!-- TABLETS -->
-          <li class="nav-item d-flex flex-column align-items-center">
-            <i class="fa-solid fa-tablet-button fa-2x" style="color:#7f296f"></i>
-            <router-link to="/tablets" class="nav-link">
-              <button type="button" class="btn btn-outline-dark"><b>Планшеты</b></button>
-            </router-link>
           </li>
 
           <!-- LAPTOPS -->
@@ -169,7 +161,7 @@
               <router-link to="/laptops/requests"
                 class="dropdown-item py-2 px-3 rounded-3 d-flex align-items-center gap-2 fw-semibold"
                 style="transition:all .2s; color:#1e293b;" @click="closeAll">
-                <i class="fa-solid fa-clipboard-check"></i> Заявки
+                <i class="fa-solid fa-clipboard-check"></i> Справочник заявок
               </router-link>
             </div>
           </li>

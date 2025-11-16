@@ -40,16 +40,16 @@
       </tbody>
     </table>
 
-    <!-- CREATE MODAL -->
     <MDBModal v-model="createModal">
       <MDBModalHeader>
-        <MDBModalTitle>Добавить поломку</MDBModalTitle>
+        <MDBModalTitle>Необходимо описать проблему:</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
         <form>
           <div class="mb-3 text-start">
             <label class="form-label">Название</label>
-            <input type="text" class="form-control" v-model="form.title" />
+            <input placeholder="Введите название поломки..." type="text" class="form-control" v-model="form.title" />
+            <div class="form-text">Поле должно содержать не менее 5 символов и не более 50.</div>
             <div v-if="errors.title" class="alert alert-danger mt-1">
               <span v-for="msg in errors.title" :key="msg">{{ msg }}</span>
             </div>
@@ -57,7 +57,8 @@
 
           <div class="mb-3 text-start">
             <label class="form-label">Описание</label>
-            <textarea class="form-control" rows="4" v-model="form.description"></textarea>
+            <input placeholder="Введите описание поломки..." type="text" class="form-control" v-model="form.description" />
+            <div class="form-text">Поле должно содержать не менее 5 символов и не более 255.</div>
             <div v-if="errors.description" class="alert alert-danger mt-1">
               <span v-for="msg in errors.description" :key="msg">{{ msg }}</span>
             </div>
@@ -66,20 +67,20 @@
       </MDBModalBody>
       <MDBModalFooter>
         <MDBBtn color="secondary" @click="showModal('create')">Закрыть</MDBBtn>
-        <MDBBtn color="success" @click="save('create')">Сохранить</MDBBtn>
+        <MDBBtn color="success" @click="save('create')">Создать</MDBBtn>
       </MDBModalFooter>
     </MDBModal>
 
-    <!-- EDIT MODAL -->
     <MDBModal v-model="editModal">
       <MDBModalHeader>
-        <MDBModalTitle>Редактировать поломку</MDBModalTitle>
+        <MDBModalTitle>Редактирование данных</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
         <form>
           <div class="mb-3 text-start">
             <label class="form-label">Название</label>
             <input type="text" class="form-control" v-model="form.title" />
+            <div class="form-text">Поле должно содержать не менее 5 символов и не более 50.</div>
             <div v-if="errors.title" class="alert alert-danger mt-1">
               <span v-for="msg in errors.title" :key="msg">{{ msg }}</span>
             </div>
@@ -87,16 +88,18 @@
 
           <div class="mb-3 text-start">
             <label class="form-label">Описание</label>
-            <textarea class="form-control" rows="4" v-model="form.description"></textarea>
+            <input type="text" class="form-control" v-model="form.description" />
+            <div class="form-text">Поле должно содержать не менее 5 символов и не более 255.</div>
             <div v-if="errors.description" class="alert alert-danger mt-1">
               <span v-for="msg in errors.description" :key="msg">{{ msg }}</span>
             </div>
           </div>
         </form>
+        
       </MDBModalBody>
       <MDBModalFooter>
         <MDBBtn color="secondary" @click="showModal('edit')">Закрыть</MDBBtn>
-        <MDBBtn color="warning" @click="save('edit')">Сохранить</MDBBtn>
+        <MDBBtn color="warning" @click="save('edit')">Сохранить изменения</MDBBtn>
       </MDBModalFooter>
     </MDBModal>
   </div>

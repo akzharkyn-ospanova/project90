@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <h3 class="text-center my-4"><b>Система заявок по починке принтеров</b></h3>
+    <h3 class="text-center my-4"><b>Система заявок принтеров</b></h3>
 
     <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-3">
       <button class="btn btn-secondary" @click="showModal('create')">
@@ -32,7 +32,7 @@
             :class="{
               'text-warning': req.status === 0,
               'text-success': req.status === 1,
-              'text-primary': req.status === 2,
+              'text-success': req.status === 2,
               'text-danger': req.status === 3,
               'text-secondary': req.status === 4
             }"
@@ -43,7 +43,7 @@
           <td>{{ req.created_at }}</td>
           <td>{{ req.updated_at }}</td>
           <td>
-            <div class="btn-group btn-group-sm gap-1">
+            <div class="btn-group btn-group-sm">
               <button v-if="req.status === 0" class="btn btn-warning btn-sm" @click="showModal('edit', req)">
                 Редактировать
               </button>
@@ -51,7 +51,7 @@
                 Взять в работу
               </button>
               <button v-if="req.status === 0 || req.status === 1" class="btn btn-danger btn-sm" @click="showCancelModal(req)">
-                Отменить заявку
+                Отменить
               </button>
               <button v-if="req.status === 1" class="btn btn-success btn-sm" @click="showModal('close', req)">
                 Закрыть заявку
@@ -71,24 +71,28 @@
 
     <MDBModal v-model="createModal">
       <MDBModalHeader>
-        <MDBModalTitle>Создать новую заявку</MDBModalTitle>
+        <MDBModalTitle>Создать новую заявку:</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
         <div class="mb-3 text-start">
           <label class="form-label">Принтер</label>
           <select class="form-select" v-model="newRequest.printer_id">
+          
             <option v-for="p in printers" :key="p.id" :value="p.id">
               {{ p.system_id }}
             </option>
           </select>
+          <div class="form-text">Выберите принтер.</div>
         </div>
         <div class="mb-3 text-start">
           <label class="form-label">Поломка</label>
           <select class="form-select" v-model="newRequest.problem_id">
+            
             <option v-for="p in problems" :key="p.id" :value="p.id">
               {{ p.title }}
             </option>
           </select>
+          <div class="form-text">Выберите поломку.</div>
         </div>
         <div v-if="errors" class="alert alert-danger">
           <div v-for="(msgs, field) in errors" :key="field">
@@ -104,7 +108,7 @@
 
     <MDBModal v-model="editModal">
       <MDBModalHeader>
-        <MDBModalTitle>Редактировать заявку</MDBModalTitle>
+        <MDBModalTitle>Редактирование данных</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
         <div class="mb-3 text-start">
@@ -115,15 +119,17 @@
               {{ p.system_id }}
             </option>
           </select>
+          <div class="form-text">Выберите принтер из списка.</div>
         </div>
         <div class="mb-3 text-start">
           <label class="form-label">Поломка</label>
           <select class="form-select" v-model="currentRequest.problem_id">
-            <option value="">Выберите поломку</option>
+            <option value="">Выберите тип поломки.</option>
             <option v-for="p in problems" :key="p.id" :value="p.id">
               {{ p.title }}
             </option>
           </select>
+          <div class="form-text">Выберите тип поломки.</div>
         </div>
         <div v-if="errors" class="alert alert-danger">
           <div v-for="(msgs, field) in errors" :key="field">
@@ -133,7 +139,7 @@
       </MDBModalBody>
       <MDBModalFooter>
         <MDBBtn color="secondary" @click="editModal = false">Закрыть</MDBBtn>
-        <MDBBtn color="warning" @click="save('edit')">Сохранить</MDBBtn>
+        <MDBBtn color="warning" @click="save('edit')">Сохранить изменения</MDBBtn>
       </MDBModalFooter>
     </MDBModal>
 
@@ -149,6 +155,7 @@
               {{ s.title }}
             </option>
           </select>
+          <div class="form-text">Выберите решение.</div>
         </div>
         <div v-if="errors" class="alert alert-danger">
           <div v-for="(msgs, field) in errors" :key="field">
@@ -164,10 +171,10 @@
 
     <MDBModal v-model="cancelModal">
       <MDBModalHeader>
-        <MDBModalTitle>Отменить заявку</MDBModalTitle>
+        <MDBModalTitle>Подтверждение отмены</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
-        <p>Вы уверены, что хотите отменить заявку?</p>
+        <p class="text-danger">Вы уверены, что хотите отменить заявку?</p>
       </MDBModalBody>
       <MDBModalFooter>
         <MDBBtn color="secondary" @click="cancelModal = false">Нет</MDBBtn>
@@ -299,48 +306,48 @@ export default {
       }
     },
 
-async save(type) {
-  this.errors = null
+    async save(type) {
+      this.errors = null
 
-  try {
-    let url = ''
-    let data = {}
-    let closeModal = null
+      try {
+        let url = ''
+        let data = {}
+        let closeModal = null
 
-    switch (type) {
-      case 'create':
-        url = '/api/printer-requests'
-        data = this.newRequest
-        closeModal = () => {
-          this.createModal = false
-          this.newRequest = { printer_id: '', problem_id: '' }
-        }
-        break
+        switch (type) {
+          case 'create':
+            url = '/api/printer-requests'
+            data = this.newRequest
+            closeModal = () => {
+              this.createModal = false
+              this.newRequest = { printer_id: '', problem_id: '' }
+            }
+            break
 
-      case 'edit':
-        url = `/api/printer-requests/${this.currentRequest.id}`
-        data = {
-          printer_id: this.currentRequest.printer_id,
-          problem_id: this.currentRequest.problem_id
-        }
-        closeModal = () => {
-          this.editModal = false
-          this.currentRequest = { id: null, printer_id: '', problem_id: '' }
-        }
-        break
+          case 'edit':
+            url = `/api/printer-requests/${this.currentRequest.id}`
+            data = {
+              printer_id: this.currentRequest.printer_id,
+              problem_id: this.currentRequest.problem_id
+            }
+            closeModal = () => {
+              this.editModal = false
+              this.currentRequest = { id: null, printer_id: '', problem_id: '' }
+            }
+            break
 
-      case 'close':
-        if (!this.currentRequest.solution_id) {
-          this.errors = { solution_id: ['Выберите решение'] }
-          return
-        }
-        url = `/api/printer-requests/${this.currentRequest.id}/close`
-        data = { solution_id: this.currentRequest.solution_id }
-        closeModal = () => {
-          this.closeModal = false
-          this.currentRequest = { id: null, solution_id: '' }
-        }
-        break
+          case 'close':
+            if (!this.currentRequest.solution_id) {
+              this.errors = { solution_id: ['Выберите решение'] }
+              return
+            }
+            url = `/api/printer-requests/${this.currentRequest.id}/close`
+            data = { solution_id: this.currentRequest.solution_id }
+            closeModal = () => {
+              this.closeModal = false
+              this.currentRequest = { id: null, solution_id: '' }
+            }
+            break
     }
 
     await axios.patch(url, data).catch(async (e) => {
@@ -355,7 +362,7 @@ async save(type) {
     this.errors = err.response?.data?.errors || null
     console.error('Ошибка при сохранении:', err)
   }
-},
+    },
 
     async takeInWork(req) {
       const r = await axios.patch(`/api/printer-requests/${req.id}/take`)
@@ -364,5 +371,7 @@ async save(type) {
   }
 }
 </script>
+
+
 
 

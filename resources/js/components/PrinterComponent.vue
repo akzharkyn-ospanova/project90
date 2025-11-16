@@ -55,10 +55,9 @@
       </tbody>
     </table>
 
-    <!-- CREATE MODAL -->
     <MDBModal id="createModal" tabindex="-1" labelledby="createModalLabel" v-model="createModal">
       <MDBModalHeader>
-        <MDBModalTitle id="createModalLabel">Добавление нового принтера</MDBModalTitle>
+        <MDBModalTitle id="createModalLabel">Необходимо указать следующие данные:</MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
 
@@ -66,19 +65,29 @@
           <div class="mb-3">
             <label class="form-label">Статус</label>
             <select class="form-select" v-model="newPrinter.status">
-              <option value="" style="color:red">Выберите статус:</option>
+              <option value="2" style="color:red"></option>
               <option value="1">Активен</option>
               <option value="0">Неактивен</option>
             </select>
+            <div class="form-text">Выберите статус заявки.</div>
             <div v-if="errors.status" class="alert alert-danger">
               <span v-for="msg in errors.status" :key="msg">{{ msg }}</span>
             </div>
           </div>
 
           <div class="mb-3">
+            <label class="form-label">Системный номер</label>
+            <input type="text" class="form-control" placeholder="RCL*****" v-model="newPrinter.system_id" />
+            <div class="form-text">Формат: RCL + 5 цифр (итого 8 символов).</div>
+            <div v-if="errors.system_id" class="alert alert-danger">
+              <span v-for="msg in errors.system_id" :key="msg">{{ msg }}</span>
+            </div>
+          </div>
+
+          <div class="mb-3">
             <label class="form-label">Адрес</label>
             <input type="text" class="form-control" placeholder="Введите адрес..." v-model="newPrinter.address" />
-            <div class="form-text">Введите адрес (от 5 до 30 символов).</div>
+            <div class="form-text">Укажите адрес проживания в формате (Город, улица, № дома).</div>
             <div v-if="errors.address" class="alert alert-danger">
               <span v-for="msg in errors.address" :key="msg">{{ msg }}</span>
             </div>
@@ -87,20 +96,12 @@
           <div class="mb-3">
             <label class="form-label">Серийный номер</label>
             <input type="text" class="form-control" placeholder="S*********" v-model="newPrinter.serial_number" />
-            <div class="form-text">Формат: S + 9 цифр (0-9).</div>
+            <div class="form-text">Формат: S + 9 цифр (итого 10 символов).</div>
             <div v-if="errors.serial_number" class="alert alert-danger">
               <span v-for="msg in errors.serial_number" :key="msg">{{ msg }}</span>
             </div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Системный номер</label>
-            <input type="text" class="form-control" placeholder="RCL*****" v-model="newPrinter.system_id" />
-            <div class="form-text">Формат: RCL + 5 цифр (0-9).</div>
-            <div v-if="errors.system_id" class="alert alert-danger">
-              <span v-for="msg in errors.system_id" :key="msg">{{ msg }}</span>
-            </div>
-          </div>
         </form>
       </MDBModalBody>
       <MDBModalFooter>
@@ -111,7 +112,7 @@
 
     <MDBModal id="editModal" tabindex="-1" labelledby="editModalLabel" v-model="editModal">
       <MDBModalHeader>
-        <MDBModalTitle id="editModalLabel">Редактирование данных принтера</MDBModalTitle>
+        <MDBModalTitle id="editModalLabel">Редактирование данных </MDBModalTitle>
       </MDBModalHeader>
       <MDBModalBody>
 
@@ -119,19 +120,28 @@
           <div class="mb-3">
             <label class="form-label">Статус</label>
             <select class="form-select" v-model="currentPrinter.status">
-              <option value="" style="color:red">Выберите статус:</option>
               <option value="1">Активен</option>
               <option value="0">Неактивен</option>
             </select>
+            <div class="form-text">Введите статус заявки.</div>
             <div v-if="errors.status" class="alert alert-danger">
               <span v-for="msg in errors.status" :key="msg">{{ msg }}</span>
             </div>
           </div>
 
           <div class="mb-3">
+            <label class="form-label">Системный номер</label>
+            <input type="text" class="form-control" placeholder="Редактировать системный номер..." v-model="currentPrinter.system_id" />
+            <div class="form-text">Формат: RCL + 5 цифр (итого 8 символов).</div>
+            <div v-if="errors.system_id" class="alert alert-danger">
+              <span v-for="msg in errors.system_id" :key="msg">{{ msg }}</span>
+            </div>
+          </div>
+
+          <div class="mb-3">
             <label class="form-label">Адрес</label>
             <input type="text" class="form-control" placeholder="Редактировать адрес..." v-model="currentPrinter.address" />
-            <div class="form-text">Введите адрес (от 5 до 30 символов).</div>
+            <div class="form-text">Укажите адрес проживания в формате (Город, улица, № дома).</div>
             <div v-if="errors.address" class="alert alert-danger">
               <span v-for="msg in errors.address" :key="msg">{{ msg }}</span>
             </div>
@@ -140,20 +150,13 @@
           <div class="mb-3">
             <label class="form-label">Серийный номер</label>
             <input type="text" class="form-control" placeholder="Редактировать серийный номер..." v-model="currentPrinter.serial_number" />
-            <div class="form-text">Формат: S + 9 цифр (0-9).</div>
+            <div class="form-text">Формат: S + 9 цифр (итого 10 символов).</div>
             <div v-if="errors.serial_number" class="alert alert-danger">
               <span v-for="msg in errors.serial_number" :key="msg">{{ msg }}</span>
             </div>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label">Системный номер</label>
-            <input type="text" class="form-control" placeholder="Редактировать системный номер..." v-model="currentPrinter.system_id" />
-            <div class="form-text">Формат: RCL + 5 цифр (0-9).</div>
-            <div v-if="errors.system_id" class="alert alert-danger">
-              <span v-for="msg in errors.system_id" :key="msg">{{ msg }}</span>
-            </div>
-          </div>
+          
         </form>
       </MDBModalBody>
       <MDBModalFooter>
@@ -198,7 +201,7 @@ export default {
       },
       currentPrinter: {
         id: null,
-        status: 0,
+        status: 2,
         address: "",
         serial_number: "",
         system_id: "",
@@ -220,7 +223,7 @@ export default {
       this.errors = {};
       if (modal === "create") {
         this.createModal = !this.createModal;
-        this.newPrinter = { status: 0, address: "", serial_number: "", system_id: "" };
+        this.newPrinter = { status: "", address: "", serial_number: "", system_id: "" };
       } else if (modal === "edit") {
         if (printer) this.currentPrinter = { ...printer };
         this.editModal = !this.editModal;
